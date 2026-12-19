@@ -4,7 +4,7 @@
   "private": true,
   "description": "Make playable ads, mini games and web games with your own AI.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE.md",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

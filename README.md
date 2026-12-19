@@ -78,4 +78,6 @@ Your games are in `projects/`, which Git ignores, so an update never touches the
 
 ## Licence
 
-Not chosen yet, so no rights are granted for now. The kit and Mini Game Engine will have separate licences.
+Free to use for making your own games, also paid ones; the games you make are yours. The kit and the engine may not
+be shared, changed, reverse engineered or resold. The kit: [LICENSE.md](LICENSE.md). Mini Game Engine:
+[ENGINE-LICENCE.md](ENGINE-LICENCE.md).
