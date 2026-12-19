@@ -9,7 +9,16 @@ results in terms of their game, not the code.
 
 ## Before you start
 
-1. Run `npm run doctor`. If it reports a problem, fix that first.
+1. **The first time** (no `node_modules/` folder yet), run `npm run setup`: it installs everything, then checks.
+   After that, run `npm run doctor`. If either reports a problem, fix that first:
+   - **Node.js is missing or too old:** the user installs Node.js 22 or newer from https://nodejs.org (offer to help),
+     then you run `npm run setup` again.
+   - **No key** (it asks for `ASSET_KEY`): ask the user for the key they were given. Save it as the one line
+     `ASSET_KEY=<their key>` in a file named `.env` in the kit's folder (Git ignores it), then run `npm run setup`
+     again. Never put the key in any other file, a commit or a message.
+   - **The key is switched off or not accepted:** tell the user to ask the person who gave it to them.
+   - **A server cannot be reached:** tell the user, and try again later; nothing in the kit needs changing.
+   When it says "Everything is ready", tell the user and ask what game they want (or offer three ideas, below).
 2. A folder, tool or part that is not in the kit does not exist: say so instead of inventing it.
 
 ## Making a game

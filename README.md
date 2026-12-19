@@ -8,35 +8,43 @@ game you want. Everything runs on your own computer, with your own AI subscripti
 > **Early access.** The kit needs a key you get from us. With it, setup downloads Mini Game Engine, pictures and 3D
 > models come from our asset server, and the files you upload to ad networks are made on our build server.
 
-## Setup
+## Start
 
-1. Install [Node.js](https://nodejs.org) 20.19+ or 22.12+, and [Git](https://git-scm.com).
-2. Clone this repo and open its folder in your AI coding tool.
-3. Make a file named `.env` in the kit's folder, with the key you were given:
+**This kit is made to be used by your AI.** You talk; your AI reads the kit's rules (`AGENTS.md`) and skills, sets
+everything up, makes the game, shows it to you live in your browser, plays it to check it and makes the upload files.
 
-   ```
-   ASSET_KEY=<your key>
-   ```
+You need:
 
-4. Run:
+- [Node.js](https://nodejs.org) 22 or newer, and [Git](https://git-scm.com)
+- an AI coding tool: VS Code with Claude Code, Codex, Cursor or similar
+- the key you were given
 
-   ```
-   npm run setup     # downloads and installs the engine, then checks everything
-   npm run doctor    # checks only: says what is missing and how to fix it
-   ```
+Then:
 
-Keep `.env` to yourself: the key is yours. Git ignores the file.
+1. **Clone this repo** (the green **Code** button above) and **open its folder** in your AI coding tool.
+2. **Tell your AI:**
 
-## Make a game
+   > Set up this kit. My key is `<your key>`
 
-Not sure what to make? Look through [library/ideas.md](library/ideas.md): every game there is finished, and grouped by the
-kind of brand it suits. Then tell your AI, for example:
+   It installs everything, saves your key and checks that everything works. This takes a few minutes the first time.
+3. **Tell it what you want**, for example:
 
-> Make me coffee-rush for my bakery. Our colour is orange and the button should say "Order now".
+   > Make me a quiz game about animals for kids.
 
-Or do it yourself:
+   > Make me coffee-rush for my bakery. Our colour is orange and the button should say "Order now".
+
+   Not sure what to make? Ask: *"Show me three game ideas."* All ideas are in [library/ideas.md](library/ideas.md).
+
+The key is yours: keep it to yourself. Your AI saves it in a file named `.env`, which Git ignores. If you would rather not
+paste it into the chat, make that file yourself in the kit's folder, with the one line `ASSET_KEY=<your key>`.
+
+## Doing it yourself
+
+Everything your AI runs, you can run too:
 
 ```
+npm run setup                         # installs everything, then checks (run it after an update too)
+npm run doctor                        # checks only: says what is missing and how to fix it
 npm run new -- my-game coffee-rush    # a new game in projects/my-game, from an idea or a game type
 npm run dev -- my-game                # play it in a browser
 npm run check -- my-game              # plays it by itself, saves pictures of every screen and makes the upload files
