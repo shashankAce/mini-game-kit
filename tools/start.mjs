@@ -7,7 +7,8 @@ import { join } from 'node:path';
 
 const here = import.meta.dirname;
 const aot = join(here, `gamekit-${process.platform}-${process.arch}.aot`);
-const bun = join(here, '..', 'node_modules', 'bun', 'bin', process.platform === 'win32' ? 'bun.exe' : 'bun');
+// The bun package names its program bun.exe on every kind of computer.
+const bun = join(here, '..', 'node_modules', 'bun', 'bin', 'bun.exe');
 const args = process.argv.slice(2);
 const [program, ...start] = existsSync(aot) && existsSync(bun)
     ? [bun, '--aot-program-file', aot]
