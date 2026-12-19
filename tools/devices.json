@@ -1,0 +1,257 @@
+{
+ "source": "Chrome DevTools device list (Chromium, BSD licence)",
+ "updated": "2026-12-16",
+ "groups": {
+  "Phones": [
+   {
+    "name": "iPhone SE",
+    "width": 375,
+    "height": 667
+   },
+   {
+    "name": "iPhone XR",
+    "width": 414,
+    "height": 896
+   },
+   {
+    "name": "iPhone 12 Pro",
+    "width": 390,
+    "height": 844
+   },
+   {
+    "name": "iPhone 14",
+    "width": 390,
+    "height": 844
+   },
+   {
+    "name": "iPhone 14 Plus",
+    "width": 428,
+    "height": 926
+   },
+   {
+    "name": "iPhone 14 Pro",
+    "width": 393,
+    "height": 852
+   },
+   {
+    "name": "iPhone 14 Pro Max",
+    "width": 430,
+    "height": 932
+   },
+   {
+    "name": "iPhone 15",
+    "width": 393,
+    "height": 852
+   },
+   {
+    "name": "iPhone 15 Plus",
+    "width": 430,
+    "height": 932
+   },
+   {
+    "name": "iPhone 15 Pro",
+    "width": 393,
+    "height": 852
+   },
+   {
+    "name": "iPhone 15 Pro Max",
+    "width": 430,
+    "height": 932
+   },
+   {
+    "name": "iPhone 16e",
+    "width": 390,
+    "height": 844
+   },
+   {
+    "name": "iPhone 16",
+    "width": 393,
+    "height": 852
+   },
+   {
+    "name": "iPhone 16 Plus",
+    "width": 430,
+    "height": 932
+   },
+   {
+    "name": "iPhone 16 Pro",
+    "width": 402,
+    "height": 874
+   },
+   {
+    "name": "iPhone 16 Pro Max",
+    "width": 440,
+    "height": 956
+   },
+   {
+    "name": "Pixel 7",
+    "width": 412,
+    "height": 915
+   },
+   {
+    "name": "Pixel 8",
+    "width": 412,
+    "height": 915
+   },
+   {
+    "name": "Pixel 8 Pro",
+    "width": 448,
+    "height": 997
+   },
+   {
+    "name": "Pixel 8a",
+    "width": 412,
+    "height": 915
+   },
+   {
+    "name": "Pixel 9",
+    "width": 412,
+    "height": 924
+   },
+   {
+    "name": "Pixel 9 Pro",
+    "width": 427,
+    "height": 952
+   },
+   {
+    "name": "Pixel 9 Pro XL",
+    "width": 448,
+    "height": 997
+   },
+   {
+    "name": "Pixel 10",
+    "width": 412,
+    "height": 924
+   },
+   {
+    "name": "Samsung Galaxy S8+",
+    "width": 360,
+    "height": 740
+   },
+   {
+    "name": "Samsung Galaxy S20 Ultra",
+    "width": 412,
+    "height": 915
+   },
+   {
+    "name": "Samsung Galaxy A55",
+    "width": 360,
+    "height": 800
+   },
+   {
+    "name": "Samsung Galaxy A51/71",
+    "width": 412,
+    "height": 914
+   },
+   {
+    "name": "Moto G4",
+    "width": 360,
+    "height": 640
+   },
+   {
+    "name": "Moto G Power",
+    "width": 412,
+    "height": 823
+   },
+   {
+    "name": "Facebook on Android",
+    "width": 412,
+    "height": 892
+   }
+  ],
+  "Foldables": [
+   {
+    "name": "Surface Duo, folded",
+    "width": 540,
+    "height": 720
+   },
+   {
+    "name": "Surface Duo, open",
+    "width": 1114,
+    "height": 720
+   },
+   {
+    "name": "Pixel 9 Pro Fold, folded",
+    "width": 412,
+    "height": 922
+   },
+   {
+    "name": "Pixel 9 Pro Fold, open",
+    "width": 836,
+    "height": 842
+   },
+   {
+    "name": "Galaxy Z Fold 6, folded",
+    "width": 412,
+    "height": 968
+   },
+   {
+    "name": "Galaxy Z Fold 6, open",
+    "width": 744,
+    "height": 860
+   },
+   {
+    "name": "Galaxy Z Fold 5, folded",
+    "width": 344,
+    "height": 882
+   },
+   {
+    "name": "Galaxy Z Fold 5, open",
+    "width": 690,
+    "height": 829
+   },
+   {
+    "name": "Asus Zenbook Fold, folded",
+    "width": 853,
+    "height": 1280
+   },
+   {
+    "name": "Asus Zenbook Fold, open",
+    "width": 1706,
+    "height": 1280
+   }
+  ],
+  "Tablets": [
+   {
+    "name": "Galaxy Tab S4",
+    "width": 712,
+    "height": 1138
+   },
+   {
+    "name": "iPad Mini",
+    "width": 768,
+    "height": 1024
+   },
+   {
+    "name": "iPad 10th gen",
+    "width": 820,
+    "height": 1180
+   },
+   {
+    "name": "iPad Air 11\"",
+    "width": 820,
+    "height": 1180
+   },
+   {
+    "name": "iPad Pro 11\"",
+    "width": 834,
+    "height": 1194
+   },
+   {
+    "name": "Surface Pro 7",
+    "width": 912,
+    "height": 1368
+   },
+   {
+    "name": "Surface Pro 10",
+    "width": 960,
+    "height": 1440
+   },
+   {
+    "name": "iPad Pro 13",
+    "width": 1032,
+    "height": 1376
+   }
+  ]
+ }
+}

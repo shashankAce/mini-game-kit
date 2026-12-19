@@ -1,0 +1,37 @@
+node_modules/
+build/
+build-*
+dist/
+*.log
+.DS_Store
+.env
+.env.*
+# The preview engine's pass from the build server (tools/account.mjs)
+.pass
+
+# Your own games live here and are never committed, so updating the kit cannot touch them
+projects/*
+!projects/README.md
+
+# The engine is an installed package; a local test copy is never committed
+engine/*.tgz
+# The engine npm run setup downloads from the build server
+engine/download/
+check/
+
+# Pictures the asset engine made for the game types while checking: a cache, made again when missing
+templates/*/res/pictures/
+templates/*/assets.json
+templates/*/res/models/
+templates/*/models.json
+templates/*/res/sprites/
+templates/*/sprites.json
+
+# The live preview line npm run say writes
+.preview-status
+.choices.json
+.choice-answer.json
+picks.jsonl
+.edit-requests.jsonl
+.edit-pictures/
+.variants/

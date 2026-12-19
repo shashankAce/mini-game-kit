@@ -1,0 +1,7 @@
+{
+  "name": "Mini Game Kit",
+  "engineName": "Mini Game Engine",
+  "enginePackage": "mini-game-engine",
+  "assetEngine": "https://games.tailfd8bcc.ts.net",
+  "buildServer": "https://games.tailfd8bcc.ts.net:8443"
+}

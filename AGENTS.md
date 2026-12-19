@@ -1,0 +1,53 @@
+# AGENTS.md
+
+Rules for any AI agent working in this repo. Product and package names are in `kit.json`; scripts read them from there.
+
+## What this is
+
+A kit for making playable ads, mini games and web games. The person you are helping may not be a programmer: explain
+results in terms of their game, not the code.
+
+## Before you start
+
+1. Run `npm run doctor`. If it reports a problem, fix that first.
+2. A folder, tool or part that is not in the kit does not exist: say so instead of inventing it.
+
+## Making a game
+
+**Read `skills/make-a-game.md` and follow its steps.** `skills/README.md` says which other page fits a request. A user who
+does not know what to make gets three ideas from `library/ideas.md`.
+
+## Where to work
+
+- **A game for the user:** only inside `projects/<name>/`. Never edit `templates/`, `parts/`, `adshell/` or `tools/` to make one
+  game work.
+- **The kit itself:** only when the user asks to change the kit. Updates come from the kit's repo (`git pull`), and
+  they can undo a change of your own there.
+
+## Rules
+
+- **Start with `npm run new`**, from an idea or a game type. Change `game.json` first and write code only when it cannot do
+  what is asked.
+- **Open the live preview yourself**, right after `npm run new`: run `npm run dev -- <name>` in the background. It opens
+  the game in the user's browser and shows every change as you make it. Do not ask the user to start it, and start only one.
+- **The engine is closed and not one you know.** Its source is not available. It looks like Cocos, Unity or Phaser but its
+  API is different, so never guess. Read `node_modules/<enginePackage>/AI_GUIDE.md` before writing engine code: it says
+  how to look an API up and which doc covers what.
+- **Use the engine's own features first.** Before writing code for something, look up whether the engine does it:
+  `Tween` animates (with `repeatForever()` for a loop), `Widget` pins things to the edges of the screen, and there are
+  more for input, particles, physics and layout. When it has no feature for it, build it from engine parts (nodes,
+  components, `Tween`, `Widget`) rather than by hand, such as a sine in an update loop or positions computed from the
+  screen size. A game's own code is in `projects/<name>/src/`.
+- **Every playable ad uses the shell.** It owns the hand, limits, end card, store button,
+  sound and screen fit, so never build those in a game.
+- **Settings live in the game's `game.json`**, its own numbers under `"game"`.
+- **Never edit anything in `node_modules/`.**
+- **Check with `npm run check -- <game>`** before saying a game is done, not by reading the code, and look at the picture it
+  makes. Say what you checked and what you did not. A small change the user asked for needs no check: they see it
+  in the preview (`skills/make-a-game.md`).
+- **Skills from elsewhere** are optional. Ask the user before installing one: `skills/other-skills.md`.
+
+## Assets
+
+- Use only art, sound and fonts the user owns, generated, or that a licence allows. Record the source of each one.
+- A reference image gives style only. Never copy another game's characters, logos or levels.

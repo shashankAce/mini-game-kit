@@ -1,0 +1,37 @@
+{
+  "name": "mini-game-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Make playable ads, mini games and web games with your own AI.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm install --no-audit --no-fund && node tools/start.mjs setup",
+    "doctor": "node tools/start.mjs doctor",
+    "new": "node tools/start.mjs new",
+    "dev": "node tools/start.mjs dev",
+    "say": "node tools/start.mjs say",
+    "devices": "node tools/start.mjs devices",
+    "choose": "node tools/start.mjs choose",
+    "requests": "node tools/start.mjs requests",
+    "check": "node tools/start.mjs check",
+    "pack": "node tools/start.mjs pack",
+    "build": "node tools/start.mjs build",
+    "art": "node tools/start.mjs art",
+    "models": "node tools/start.mjs models"
+  },
+  "devDependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.187.0",
+    "bun": "1.5.0",
+    "maxrects-packer": "^3.0.0",
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "vite": "^8.4.2"
+  }
+}

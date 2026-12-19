@@ -1,0 +1,654 @@
+{
+  "ideas": [
+    {
+      "id": "coffee-rush", "type": "serve", "name": "Cafe Rush", "brands": ["Food and drink"],
+      "what": "Serve each customer the drink or snack they ask for.",
+      "settings": { "title": "Cafe Rush", "hook": "Serve what they want!" }
+    },
+    {
+      "id": "burger-tower", "type": "stack", "name": "Burger Tower", "brands": ["Food and drink"],
+      "what": "Drop the layers of your burger without missing.",
+      "settings": { "title": "Burger Tower" }
+    },
+    {
+      "id": "coffee-quiz", "type": "quiz", "name": "Which coffee are you?", "brands": ["Food and drink"],
+      "what": "Three questions, then the drink that suits the player.",
+      "settings": {
+        "title": "Which coffee are you?", "hook": "Which coffee are you?", "limits": { "tries": 0 },
+        "endCard": { "win": { "title": "You are {result}!", "text": "Your first one is waiting for you." } },
+        "game": {
+          "questions": [
+            { "ask": "Your perfect morning?", "answers": [{ "text": "Sleep in", "picture": "bed", "result": "Latte" }, { "text": "Early run", "picture": "sneaker", "result": "Espresso" }] },
+            { "ask": "Pick a place", "answers": [{ "text": "The city", "picture": "shop", "result": "Espresso" }, { "text": "The beach", "picture": "sun", "result": "Iced Coffee" }, { "text": "At home", "picture": "sofa", "result": "Latte" }, { "text": "The forest", "picture": "tree", "result": "Latte" }] },
+            { "ask": "Pick a treat", "answers": [{ "text": "Croissant", "picture": "croissant", "result": "Espresso" }, { "text": "Ice cream", "picture": "icecream", "result": "Iced Coffee" }, { "text": "Cupcake", "picture": "cupcake", "result": "Latte" }, { "text": "Fruit", "picture": "strawberry", "result": "Iced Coffee" }] }
+          ],
+          "results": { "Latte": "latte", "Espresso": "coffee", "Iced Coffee": "juice" }
+        }
+      }
+    },
+    {
+      "id": "fruit-match", "type": "match", "name": "Fruit Match", "brands": ["Food and drink", "Mobile games"],
+      "what": "Line up three fruits and collect the strawberries.",
+      "settings": { "title": "Fruit Match" }
+    },
+    {
+      "id": "bakery-merge", "type": "merge", "name": "Bakery Merge", "brands": ["Food and drink", "Mobile games"],
+      "what": "Join two the same, from an egg all the way to a cake.",
+      "settings": { "title": "Bakery Merge" }
+    },
+    {
+      "id": "makeup-match", "type": "match", "name": "Makeup Match", "brands": ["Beauty"],
+      "what": "Match three beauty products and collect the lipsticks.",
+      "settings": {
+        "title": "Makeup Match", "hook": "Match 3 to collect lipsticks!",
+        "endCard": { "win": { "title": "Gorgeous!", "text": "Find your own shade today." } },
+        "game": { "look": "beauty", "items": ["lipstick", "perfume", "cream", "nailpolish", "brush"], "collect": "lipstick" }
+      }
+    },
+    {
+      "id": "glow-reveal", "type": "wipe", "name": "Glow Reveal", "brands": ["Beauty"],
+      "what": "Wipe away the foam to show the product.",
+      "settings": {
+        "title": "Glow Reveal", "hook": "Wipe the foam away!",
+        "endCard": { "win": { "title": "Feel the glow!", "text": "Fresh skin in one minute a day." }, "time": { "title": "Almost there!" } },
+        "game": { "look": "beauty", "scene": "plain", "reveal": "cream", "cover": "foam", "tool": "brush", "message": "Glowing!" }
+      }
+    },
+    {
+      "id": "style-pairs", "type": "pairs", "name": "Style Pairs", "brands": ["Fashion"],
+      "what": "Find the matching clothes and accessories.",
+      "settings": {
+        "title": "Style Pairs", "hook": "Match the new collection!",
+        "endCard": { "win": { "title": "Great taste!", "text": "See the whole collection." } },
+        "game": { "look": "luxury", "scene": "rays", "items": ["sneaker", "dress", "handbag", "glasses", "hat", "watch"], "back": "star:#ffffff" }
+      }
+    },
+    {
+      "id": "sale-scratch", "type": "wipe", "name": "Scratch the Sale", "brands": ["Shops", "Fashion"],
+      "what": "Scratch the foil to show the offer. Use your real offer in the texts.",
+      "settings": {
+        "title": "Scratch the Sale", "hook": "Scratch to see your offer!",
+        "endCard": { "win": { "title": "It's sale time!", "text": "See today's offers in the app." }, "time": { "title": "Keep scratching!" } },
+        "game": { "look": "candy", "scene": "party", "reveal": "percent", "cover": "gold", "tool": "", "message": "Sale!" }
+      }
+    },
+    {
+      "id": "shopping-catch", "type": "catch", "name": "Shopping Spree", "brands": ["Shops"],
+      "what": "Catch the products in your cart and avoid the rocks.",
+      "settings": {
+        "title": "Shopping Spree", "hook": "Fill your cart!",
+        "endCard": { "win": { "title": "Cart full!", "text": "{score} great finds. Start shopping!" }, "lose": { "title": "Ouch!" } },
+        "game": { "look": "sport", "scene": "city", "catcher": "cart", "items": ["gift", "sneaker", "phone", "bag", "headphones"], "avoid": ["rock"] }
+      }
+    },
+    {
+      "id": "clean-home", "type": "wipe", "name": "Clean It", "brands": ["Home and cleaning"],
+      "what": "Rub the dirt off a sofa until it shines.",
+      "settings": { "title": "Clean It" }
+    },
+    {
+      "id": "box-stack", "type": "stack", "name": "Parcel Tower", "brands": ["Shops", "Delivery and travel"],
+      "what": "Stack parcels as high as you can.",
+      "settings": {
+        "title": "Parcel Tower", "hook": "Stack the parcels!",
+        "endCard": { "win": { "title": "Delivered!", "text": "All {score} parcels safe. Send yours today." }, "lose": { "title": "Careful!" } },
+        "game": { "look": "fresh", "scene": "city", "bottom": "box-wide", "layers": ["box-wide", "gift-wide", "box-wide:#c98a52"], "top": "gift-wide:#4f8cf5" }
+      }
+    },
+    {
+      "id": "pack-hunt", "type": "find", "name": "Packing Hunt", "brands": ["Delivery and travel"],
+      "what": "Find the suitcases in a pile of holiday things.",
+      "settings": {
+        "title": "Packing Hunt", "hook": "Find 5 suitcases!",
+        "endCard": { "win": { "title": "Ready to go!", "text": "Where to next? Book your trip." } },
+        "game": { "look": "ocean", "scene": "beach", "target": "suitcase", "others": ["sun", "glasses", "camera", "hat", "plane", "umbrella", "icecream", "book", "soccer", "watermelon", "car"] }
+      }
+    },
+    {
+      "id": "coin-pop", "type": "pop", "name": "Coin Pop", "brands": ["Money and banking"],
+      "what": "Tap the coins and leave the bombs alone.",
+      "settings": {
+        "title": "Coin Pop", "hook": "Save the coins!",
+        "endCard": { "win": { "title": "Well saved!", "text": "Make saving this easy every day." }, "lose": { "title": "Boom!", "text": "You saved {score}. Try again!" }, "time": { "text": "You saved {score}. Can you be faster?" } },
+        "game": { "look": "tech", "scene": "plain", "targets": ["coin", "cash", "piggy"], "goal": 14 }
+      }
+    },
+    {
+      "id": "health-catch", "type": "catch", "name": "Healthy Catch", "brands": ["Health and fitness"],
+      "what": "Catch the healthy food and let the junk food fall.",
+      "settings": {
+        "title": "Healthy Catch", "hook": "Catch only the healthy food!",
+        "endCard": { "win": { "title": "Feeling great!", "text": "Start your healthy habit today." }, "lose": { "title": "Too much sugar!" } },
+        "game": { "look": "nature", "scene": "hills", "items": ["apple", "carrot", "avocado", "banana"], "avoid": ["donut", "fries", "soda"] }
+      }
+    },
+    {
+      "id": "fitness-quiz", "type": "quiz", "name": "Find your workout", "brands": ["Health and fitness"],
+      "what": "Three questions, then the workout that suits the player.",
+      "settings": {
+        "title": "Find your workout", "hook": "Find your workout!", "limits": { "tries": 0 },
+        "endCard": { "win": { "title": "{result} is for you!", "text": "Your first plan is ready." } },
+        "game": {
+          "look": "sport", "scene": "rays",
+          "questions": [
+            { "ask": "When do you have time?", "answers": [{ "text": "Morning", "picture": "sun", "result": "Running" }, { "text": "Evening", "picture": "moon", "result": "Strength" }] },
+            { "ask": "What do you want?", "answers": [{ "text": "More energy", "picture": "lightning", "result": "Running" }, { "text": "Get strong", "picture": "dumbbell", "result": "Strength" }, { "text": "Have fun", "picture": "basketball", "result": "Team sport" }] },
+            { "ask": "With whom?", "answers": [{ "text": "Alone", "picture": "headphones", "result": "Running" }, { "text": "With friends", "picture": "soccer", "result": "Team sport" }] }
+          ],
+          "results": { "Running": "sneaker", "Strength": "dumbbell", "Team sport": "soccer" }
+        }
+      }
+    },
+    {
+      "id": "pet-pairs", "type": "pairs", "name": "Pet Pairs", "brands": ["Pets", "Children and learning"],
+      "what": "Turn over cards and find the animal pairs.",
+      "settings": { "title": "Pet Pairs" }
+    },
+    {
+      "id": "pet-cafe", "type": "serve", "name": "Feed the Pets", "brands": ["Pets"],
+      "what": "Give every animal the food it asks for.",
+      "settings": {
+        "title": "Feed the Pets", "hook": "Give them what they want!",
+        "endCard": { "win": { "title": "Happy pets!", "text": "The best food for your best friend." }, "lose": { "title": "Still hungry!", "text": "You fed {score}. Try again!" }, "time": { "title": "Time's up!", "text": "You fed {score} pets." } },
+        "game": { "look": "fresh", "scene": "hills", "customers": ["dog", "cat", "bunny", "bear", "panda"], "menu": ["bone", "fish", "carrot", "apple"] }
+      }
+    },
+    {
+      "id": "space-sort", "type": "sort", "name": "Space Sort", "brands": ["Mobile games"],
+      "what": "Put the same things together, one jar at a time.",
+      "settings": { "title": "Space Sort" }
+    },
+    {
+      "id": "space-quiz", "type": "quiz", "name": "Little Genius", "brands": ["Children and learning"],
+      "what": "Simple questions with picture answers.",
+      "settings": {
+        "title": "Little Genius", "hook": "Are you a little genius?",
+        "endCard": { "win": { "title": "Genius!", "text": "You got {score} right. Learn something new every day." }, "lose": { "title": "Good try!" } },
+        "game": {
+          "look": "kids", "scene": "hills",
+          "questions": [
+            { "ask": "Which one can fly?", "answers": [{ "text": "Plane", "picture": "plane", "right": true }, { "text": "Car", "picture": "car" }] },
+            { "ask": "Which one is a fruit?", "answers": [{ "text": "Cheese", "picture": "cheese" }, { "text": "Bread", "picture": "bread" }, { "text": "Banana", "picture": "banana", "right": true }, { "text": "Egg", "picture": "egg" }] },
+            { "ask": "Who says meow?", "answers": [{ "text": "Dog", "picture": "dog" }, { "text": "Cat", "picture": "cat", "right": true }, { "text": "Bunny", "picture": "bunny" }] }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gem-hunt", "type": "find", "name": "Gem Hunt", "brands": ["Mobile games"],
+      "what": "Find the blue gems hidden in a pile of treasure.",
+      "settings": {
+        "title": "Gem Hunt", "hook": "Find 5 blue gems!",
+        "endCard": { "win": { "title": "Treasure found!", "text": "Hundreds of scenes are waiting." } },
+        "game": { "look": "night", "scene": "space", "target": "gem", "others": ["ruby", "crystal", "coin", "crown", "ring", "necklace", "key", "star", "trophy", "drop"] }
+      }
+    },
+    {
+      "id": "gadget-merge", "type": "merge", "name": "Gadget Merge", "brands": ["Technology"],
+      "what": "Join small gadgets into the newest one.",
+      "settings": {
+        "title": "Gadget Merge", "hook": "Merge to get the new one!",
+        "endCard": { "win": { "title": "Upgraded!", "text": "Get the real one today." }, "time": { "text": "One more upgrade to go!" } },
+        "game": { "look": "tech", "scene": "plain", "chain": ["watch", "headphones", "camera", "phone", "laptop"] }
+      }
+    },
+    {
+      "id": "restaurant-3d",
+      "type": "world-3d",
+      "name": "Restaurant 3D",
+      "brands": ["Food and drink"],
+      "what": "A 3D diner to build a game in. As it comes: find the food.",
+      "settings": {}
+    },
+    {
+      "id": "city-3d",
+      "type": "world-3d",
+      "name": "City 3D",
+      "brands": [
+        "Cars",
+        "Apps"
+      ],
+      "what": "A 3D street corner to build a game in. As it comes: find the taxis.",
+      "settings": {
+        "title": "City Cabs 3D",
+        "hook": "Find the taxis!",
+        "endCard": {
+          "win": {
+            "title": "Ride on!",
+            "text": "All {score} found. Ready for more?"
+          },
+          "lose": {
+            "title": "So close!",
+            "text": "You found {score}. Can you find them all?"
+          },
+          "time": {
+            "title": "Time's up!",
+            "text": "You found {score}. Can you be faster?"
+          }
+        },
+        "game": {
+          "icon": "car",
+          "ground": {
+            "size": [25.5, 25.5],
+            "color": "#b9c2c9",
+            "side": "#7d8890"
+          },
+          "view": {
+            "turn": -45,
+            "tilt": 42,
+            "sway": 6,
+            "zoom": 1.1
+          },
+          "play": {
+            "at": [8.5, 8.5],
+            "size": [6, 6],
+            "color": ""
+          },
+          "things": [
+            { "model": "road-crossroads", "at": [0, 0], "up": -0.35 },
+            { "model": "road-straight", "at": [-8.5, 0], "turn": 90, "up": -0.35 },
+            { "model": "road-crosswalk", "at": [8.5, 0], "turn": 90, "up": -0.35 },
+            { "model": "road-straight", "at": [0, -8.5], "up": -0.35 },
+            { "model": "road-crosswalk", "at": [0, 8.5], "up": -0.35 },
+            { "model": "building-1", "at": [-8.5, -8.5], "up": 0.05 },
+            { "model": "building-3", "at": [8.5, -8.5], "up": 0.05 },
+            { "model": "building-5", "at": [-8.5, 8.5], "turn": 90, "up": 0.05 },
+            { "model": "lot-paved", "at": [8.5, 8.5], "up": -0.35 },
+            { "model": "bench", "at": [8.5, 6.3], "turn": 180, "up": 0.08, "size": 1.5 },
+            { "model": "bush-ball", "at": [5.7, 11.1], "up": 0.08, "size": 1.6 },
+            { "model": "bush-ball", "at": [11.3, 5.7], "up": 0.08, "size": 1.6 },
+            { "model": "tree-broadleaf-1", "at": [10.0, 10.0], "up": 0.08 },
+            { "model": "street-light", "at": [-4.7, 4.7], "up": 0.08 },
+            { "model": "street-light", "at": [4.7, -4.7], "turn": 180, "up": 0.08 },
+            { "model": "traffic-light-1", "at": [4.7, 4.7], "up": 0.08 },
+            { "model": "fire-hydrant", "at": [-4.8, -4.8], "up": 0.08 }
+          ],
+          "collect": [
+            { "model": "car-taxi", "at": [-9, 1.2], "turn": 90, "up": 0.1 },
+            { "model": "car-taxi", "at": [1.2, -8], "up": 0.1 },
+            { "model": "car-taxi", "at": [8.5, -1.2], "turn": -90, "up": 0.1 },
+            { "model": "car-taxi", "at": [-1.2, 7.5], "turn": 180, "up": 0.1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "forest-3d",
+      "type": "world-3d",
+      "name": "Forest 3D",
+      "brands": [
+        "Outdoors",
+        "Mobile games"
+      ],
+      "what": "A 3D forest clearing to build a game in. As it comes: pick the mushrooms.",
+      "settings": {
+        "title": "Forest Camp 3D",
+        "hook": "Pick the mushrooms!",
+        "endCard": {
+          "win": {
+            "title": "Great picking!",
+            "text": "All {score} found. Ready for more?"
+          },
+          "lose": {
+            "title": "So close!",
+            "text": "You found {score}. Can you find them all?"
+          },
+          "time": {
+            "title": "Time's up!",
+            "text": "You found {score}. Can you be faster?"
+          }
+        },
+        "game": {
+          "icon": "star",
+          "ground": {
+            "size": [15, 15],
+            "color": "#9ccf6a",
+            "side": "#8a6a4a"
+          },
+          "view": {
+            "turn": -40,
+            "tilt": 34,
+            "sway": 6,
+            "zoom": 1.1
+          },
+          "play": {
+            "at": [0.6, 1.5],
+            "size": [7, 6],
+            "color": ""
+          },
+          "things": [
+            { "model": "tree-conifer-1", "at": [-6, -6] },
+            { "model": "tree-conifer-2", "at": [-3, -6.6] },
+            { "model": "tree-broadleaf-1", "at": [0.3, -6.2] },
+            { "model": "tree-conifer-1", "at": [3.6, -6.5], "turn": 40 },
+            { "model": "tree-broadleaf-2", "at": [6.2, -5.2] },
+            { "model": "tree-conifer-2", "at": [-6.6, -2.6], "turn": 70 },
+            { "model": "tree-broadleaf-2", "at": [-6.2, 0.8], "turn": 120 },
+            { "model": "tree-conifer-1", "at": [-6.6, 4], "turn": 200 },
+            { "model": "tree-conifer-2", "at": [6.6, -1.2], "turn": 160 },
+            { "model": "tree-broadleaf-1", "at": [6.4, 5.8], "turn": 80, "size": 0.7 },
+            { "model": "rock-boulder-5", "at": [-2.6, -2.8], "turn": 35, "size": 2.4 },
+            { "model": "tree-stump-1", "at": [3.3, -2.6], "size": 1.3 },
+            { "model": "rock-boulder-1", "at": [-3.9, 5.2], "size": 1.6 },
+            { "model": "rock-boulder-3", "at": [5.6, 2.2], "size": 1.6 },
+            { "model": "bush-dome-1", "at": [-4.8, 2.5], "size": 2.2 },
+            { "model": "bush-dome-1", "at": [1.6, 6.3], "turn": 90, "size": 2.2 },
+            { "model": "bush-dome-2", "at": [5, -3.4], "size": 2.2 },
+            { "model": "bush-dome-2", "at": [-5.2, 6.4], "turn": 40, "size": 2.2 }
+          ],
+          "collect": [
+            { "model": "mushroom-1:red", "at": [-0.6, -0.8], "size": 28 },
+            { "model": "mushroom-1:red", "at": [2.4, 0.6], "turn": 60, "size": 28 },
+            { "model": "mushroom-1:red", "at": [-2.8, 2.2], "turn": 130, "size": 28 },
+            { "model": "mushroom-1:red", "at": [0.6, 3.6], "turn": 200, "size": 28 },
+            { "model": "mushroom-1:red", "at": [3.9, 4.2], "turn": 290, "size": 28 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "medieval-3d",
+      "type": "world-3d",
+      "name": "Medieval 3D",
+      "brands": [
+        "Mobile games"
+      ],
+      "what": "A 3D castle town to build a game in. As it comes: collect the coins.",
+      "settings": {
+        "title": "Castle Town 3D",
+        "hook": "Collect the gold!",
+        "endCard": {
+          "win": {
+            "title": "For the king!",
+            "text": "All {score} found. Ready for more?"
+          },
+          "lose": {
+            "title": "So close!",
+            "text": "You found {score}. Can you find them all?"
+          },
+          "time": {
+            "title": "Time's up!",
+            "text": "You found {score}. Can you be faster?"
+          }
+        },
+        "game": {
+          "icon": "coin",
+          "ground": {
+            "size": [29, 29],
+            "color": "#a7cf72",
+            "side": "#8a6a4a"
+          },
+          "view": {
+            "turn": -40,
+            "tilt": 34,
+            "sway": 6,
+            "zoom": 1.1
+          },
+          "play": {
+            "at": [0, 2],
+            "size": [10, 9],
+            "color": ""
+          },
+          "things": [
+            { "model": "castle", "at": [-6.5, -7] },
+            { "model": "tower-1", "at": [3, -11] },
+            { "model": "windmill", "at": [10, -8.5], "turn": -25 },
+            { "model": "tavern", "at": [-10.5, 3], "turn": 90 },
+            { "model": "market", "at": [9.5, 1.5], "turn": -90, "size": 0.85 },
+            { "model": "house-1", "at": [-8.5, 10.5], "turn": 120 },
+            { "model": "well", "at": [0, 0], "size": 1.3 },
+            { "model": "tree-pine-1", "at": [-12, -3] },
+            { "model": "tree-pine-1", "at": [12.5, 7], "turn": 70 },
+            { "model": "tree-pine-1", "at": [6.5, 12], "turn": 140 },
+            { "model": "tree-pine-1", "at": [-2, 12.5], "turn": 30 },
+            { "model": "tree-pine-1", "at": [12.5, -2.5], "turn": 200 },
+            { "model": "barrel-wood", "at": [-6.6, 4.6], "size": 1.3 },
+            { "model": "crate-1-big", "at": [5.8, 4.4], "turn": 20, "size": 1.3 },
+            { "model": "barrel-wood", "at": [4.6, -5.2], "size": 1.3 },
+            { "model": "flag-banner", "at": [-1.6, -4.6], "size": 2.2 },
+            { "model": "flag-banner", "at": [1.6, -4.6], "size": 2.2 }
+          ],
+          "collect": [
+            { "model": "prop-coin", "at": [-3.2, 3.2], "up": 0.3, "size": 2.6 },
+            { "model": "prop-coin", "at": [3.6, 6.4], "up": 0.3, "size": 2.6 },
+            { "model": "prop-coin", "at": [4.4, -1.6], "up": 0.3, "size": 2.6 },
+            { "model": "prop-coin", "at": [-4, -1.4], "up": 0.3, "size": 2.6 },
+            { "model": "prop-coin", "at": [0, 8.4], "up": 0.3, "size": 2.6 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "medieval-iso",
+      "type": "world-iso",
+      "name": "Medieval 2.5D",
+      "brands": [
+        "Mobile games"
+      ],
+      "what": "An isometric castle town to build a game in. As it comes: collect the coins.",
+      "settings": {}
+    },
+    {
+      "id": "restaurant-iso",
+      "type": "world-iso",
+      "name": "Restaurant 2.5D",
+      "brands": [
+        "Food and drink"
+      ],
+      "what": "An isometric diner to build a game in. As it comes: find the food.",
+      "settings": {
+        "title": "Little Diner 3D",
+        "hook": "Tap the food!",
+        "endCard": {
+          "win": {
+            "title": "Order up!",
+            "text": "All {score} found. Ready for more?"
+          },
+          "lose": {
+            "title": "So close!",
+            "text": "You found {score}. Can you find them all?"
+          },
+          "time": {
+            "title": "Time's up!",
+            "text": "You found {score}. Can you be faster?"
+          }
+        },
+        "game": {
+          "icon": "burger",
+          "ground": {
+            "size": [8.75, 8.75],
+            "color": "#ead9b8",
+            "side": "#a9825c"
+          },
+          "view": {
+            "zoom": 0.98
+          },
+          "play": {
+            "at": [0.4, 0],
+            "size": [3, 3],
+            "color": ""
+          },
+          "things": [
+            { "model": "wall-room", "at": [-2.8, -4.2] },
+            { "model": "wall-room-orderwindow-decorated", "at": [0, -4.0600000000000005] },
+            { "model": "wall-room", "at": [2.8, -4.2] },
+            { "model": "wall-room", "at": [-4.2, -2.8], "turn": 90 },
+            { "model": "wall-room-decorated", "at": [-3.4000000000000004, 0], "turn": 90 },
+            { "model": "wall-room", "at": [-4.2, 2.8], "turn": 90 },
+            { "model": "fridge-1", "at": [-3.2, -3.25] },
+            { "model": "oven", "at": [-1.75, -3.3] },
+            { "model": "kitchen-cabinet", "at": [1.75, -3.65] },
+            { "model": "kitchen-cabinet", "at": [3.2, -3.65] },
+            { "model": "table-round-1", "at": [-1.6, 0.3] },
+            { "model": "chair-cafe-1", "at": [-1.6, -1.05] },
+            { "model": "chair-cafe-1", "at": [-2.95, 0.3], "turn": 90 },
+            { "model": "chair-cafe-1", "at": [-1.6, 1.65], "turn": 180 },
+            { "model": "table-round-1", "at": [1.9, 2.2] },
+            { "model": "chair-cafe-1", "at": [1.9, 0.85] },
+            { "model": "chair-cafe-1", "at": [3.25, 2.2], "turn": -90 },
+            { "model": "chair-cafe-1", "at": [0.55, 2.2], "turn": 90 }
+          ],
+          "collect": [
+            { "model": "burger", "at": [-1.6, 0.3], "up": 0.7 },
+            { "model": "burger", "at": [1.9, 2.2], "up": 0.7 },
+            { "model": "cheese", "at": [3.1, -3.6], "up": 1.4 },
+            { "model": "ham", "at": [1.6, -3.6], "up": 1.4 },
+            { "model": "lettuce", "at": [0, 0.0] }
+          ]
+        }
+      }
+    },
+    {
+      "id": "city-iso",
+      "type": "world-iso",
+      "name": "City 2.5D",
+      "brands": [
+        "Cars",
+        "Apps"
+      ],
+      "what": "An isometric street corner to build a game in. As it comes: find the taxis.",
+      "settings": {
+        "title": "City Cabs 3D",
+        "hook": "Find the taxis!",
+        "endCard": {
+          "win": {
+            "title": "Ride on!",
+            "text": "All {score} found. Ready for more?"
+          },
+          "lose": {
+            "title": "So close!",
+            "text": "You found {score}. Can you find them all?"
+          },
+          "time": {
+            "title": "Time's up!",
+            "text": "You found {score}. Can you be faster?"
+          }
+        },
+        "game": {
+          "icon": "car",
+          "ground": {
+            "size": [25.5, 25.5],
+            "color": "#b9c2c9",
+            "side": "#7d8890"
+          },
+          "view": {
+            "zoom": 0.98
+          },
+          "play": {
+            "at": [8.5, 8.5],
+            "size": [6, 6],
+            "color": ""
+          },
+          "things": [
+            { "model": "road-crossroads", "at": [0, 0], "up": -0.35 },
+            { "model": "road-straight", "at": [-8.5, 0], "turn": 90, "up": -0.35 },
+            { "model": "road-crosswalk", "at": [8.5, 0], "turn": 90, "up": -0.35 },
+            { "model": "road-straight", "at": [0, -8.5], "up": -0.35 },
+            { "model": "road-crosswalk", "at": [0, 8.5], "up": -0.35 },
+            { "model": "building-1", "at": [-8.5, -8.5], "up": 0.05 },
+            { "model": "building-3", "at": [8.5, -8.5], "up": 0.05 },
+            { "model": "building-5", "at": [-8.5, 8.5], "turn": 90, "up": 0.05 },
+            { "model": "lot-paved", "at": [8.5, 8.5], "up": -0.35 },
+            { "model": "bench", "at": [8.5, 6.3], "turn": 180, "up": 0.08, "size": 1.5 },
+            { "model": "bush-ball", "at": [5.7, 11.1], "up": 0.08, "size": 1.6 },
+            { "model": "bush-ball", "at": [11.3, 5.7], "up": 0.08, "size": 1.6 },
+            { "model": "tree-broadleaf-1", "at": [10.0, 10.0], "up": 0.08 },
+            { "model": "street-light", "at": [-4.7, 4.7], "up": 0.08 },
+            { "model": "street-light", "at": [4.7, -4.7], "turn": 180, "up": 0.08 },
+            { "model": "traffic-light-1", "at": [4.7, 4.7], "up": 0.08 },
+            { "model": "fire-hydrant", "at": [-4.8, -4.8], "up": 0.08 }
+          ],
+          "collect": [
+            { "model": "car-taxi", "at": [-9, 1.2], "turn": 90, "up": 0.1 },
+            { "model": "car-taxi", "at": [1.2, -8], "up": 0.1 },
+            { "model": "car-taxi", "at": [8.5, -1.2], "turn": -90, "up": 0.1 },
+            { "model": "car-taxi", "at": [-1.2, 7.5], "turn": 180, "up": 0.1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "forest-iso",
+      "type": "world-iso",
+      "name": "Forest 2.5D",
+      "brands": [
+        "Outdoors",
+        "Mobile games"
+      ],
+      "what": "An isometric forest clearing to build a game in. As it comes: pick the mushrooms.",
+      "settings": {
+        "title": "Forest Camp 3D",
+        "hook": "Pick the mushrooms!",
+        "endCard": {
+          "win": {
+            "title": "Great picking!",
+            "text": "All {score} found. Ready for more?"
+          },
+          "lose": {
+            "title": "So close!",
+            "text": "You found {score}. Can you find them all?"
+          },
+          "time": {
+            "title": "Time's up!",
+            "text": "You found {score}. Can you be faster?"
+          }
+        },
+        "game": {
+          "icon": "star",
+          "ground": {
+            "size": [15, 15],
+            "color": "#9ccf6a",
+            "side": "#8a6a4a"
+          },
+          "view": {
+            "zoom": 0.98
+          },
+          "play": {
+            "at": [0.6, 1.5],
+            "size": [7, 6],
+            "color": ""
+          },
+          "things": [
+            { "model": "tree-conifer-1", "at": [-6, -6] },
+            { "model": "tree-conifer-2", "at": [-3, -6.6] },
+            { "model": "tree-broadleaf-1", "at": [0.3, -6.2] },
+            { "model": "tree-conifer-1", "at": [3.6, -6.5], "turn": 40 },
+            { "model": "tree-broadleaf-2", "at": [6.2, -5.2] },
+            { "model": "tree-conifer-2", "at": [-6.6, -2.6], "turn": 70 },
+            { "model": "tree-broadleaf-2", "at": [-6.2, 0.8], "turn": 120 },
+            { "model": "tree-conifer-1", "at": [-6.6, 4], "turn": 200 },
+            { "model": "tree-conifer-2", "at": [6.6, -1.2], "turn": 160 },
+            { "model": "tree-broadleaf-1", "at": [6.4, 5.8], "turn": 80, "size": 0.7 },
+            { "model": "rock-boulder-5", "at": [-2.6, -2.8], "turn": 35, "size": 2.4 },
+            { "model": "tree-stump-1", "at": [3.3, -2.6], "size": 1.3 },
+            { "model": "rock-boulder-1", "at": [-3.9, 5.2], "size": 1.6 },
+            { "model": "rock-boulder-3", "at": [5.6, 2.2], "size": 1.6 },
+            { "model": "bush-dome-1", "at": [-4.8, 2.5], "size": 2.2 },
+            { "model": "bush-dome-1", "at": [1.6, 6.3], "turn": 90, "size": 2.2 },
+            { "model": "bush-dome-2", "at": [5, -3.4], "size": 2.2 },
+            { "model": "bush-dome-2", "at": [-5.2, 6.4], "turn": 40, "size": 2.2 }
+          ],
+          "collect": [
+            { "model": "mushroom-1:red", "at": [-0.6, -0.8], "size": 28 },
+            { "model": "mushroom-1:red", "at": [2.4, 0.6], "turn": 60, "size": 28 },
+            { "model": "mushroom-1:red", "at": [-2.8, 2.2], "turn": 130, "size": 28 },
+            { "model": "mushroom-1:red", "at": [0.6, 3.6], "turn": 200, "size": 28 },
+            { "model": "mushroom-1:red", "at": [3.9, 4.2], "turn": 290, "size": 28 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fox-trail",
+      "type": "forest-trail",
+      "name": "Fox Trail",
+      "brands": ["Outdoors", "Travel", "Mobile games"],
+      "what": "Walk a fox through a 3D forest, round a lake and rocks, to pick the mushrooms.",
+      "settings": {
+        "title": "Fox Trail",
+        "hook": "Help the fox find the mushrooms!",
+        "game": { "view": { "turn": -20, "tilt": 50, "across": 10, "follow": true } }
+      }
+    }
+  ]
+}
