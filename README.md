@@ -56,6 +56,9 @@ or a website come from `npm run build`.
 
 ## Update
 
+Update at least once a month: a copy of the kit stops working with the servers 30 days after a newer one
+comes out, and then says it is too old.
+
 ```
 git pull
 npm run setup
