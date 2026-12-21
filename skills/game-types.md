@@ -61,6 +61,12 @@ first time the game runs, as it does pictures.
 - **Another colour:** `"mug:red"`, `"prop-gem:purple"`. Colours are names from the asset engine's palette (the command
   lists them), not `#hex`. For a brand colour, take the closest name (`red` for a brand red) and tell the user it is
   the closest; the exact colour can still go in `theme` (`art.md`).
+- **Detail (required):** `"detail"` under `"game"` says how much of its mesh every 3D model keeps, and the asset
+  engine makes no model without it: `"low"` half (far away, crowds; the smallest files, good for ads), `"mid"` the
+  usual, `"high"` all of it, the whole source mesh (close up; real-size people get their whole body, 13,380 points
+  instead of 6,000, and the biggest files). One model can choose its own by ending its name in `!low`, `!mid` or
+  `!high`, before any `/` moves: `"woman!high/idle,walk"`, `"tree-oak!low"`. The user chooses; tell them that
+  high makes bigger files and that an ad network may limit the size (`npm run check` says so).
 - **Real sizes:** `"sizes": "real"` under `"game"` gives every model the size it has in life: a table 0.75 m high
   and 1 m across, a fridge 1.8 m, a burger 0.13 m, a car 4.6 m long. Without it each model pack has its own scale,
   and chunky packs make food and furniture two to five times too big. Use it in any game with real-size people, and

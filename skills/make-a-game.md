@@ -64,7 +64,8 @@ cheaper than changing a finished one. Ask one question at a time, with `npm run 
    edges, empty corners get props.
 2. **Sizes are real.** Put `"sizes": "real"` under `"game"` in `game.json`: every model then has the size it has in
    life, next to people that are real size (`game-types.md`, "3D"). Make something bigger with its `size` only when
-   the user asks for it.
+   the user asks for it. **Detail:** `"detail"` under `"game"` is required for 3D models (`game-types.md`, "3D"). Ask
+   the user: low (smallest files, for ads), mid (the usual) or high (the whole mesh, close up, biggest files).
 3. **Show the layout** in the preview and ask: "Does the place look good? What would you change?" Change it and ask
    again until the user says it looks good. A game type built in code shows its place and people before its rules
    are written.

@@ -19,6 +19,12 @@ const COMMON = {
      * model pack's size, where chunky packs make food and furniture much bigger. A thing's `size` makes it bigger still.
      */
     sizes: 'own',
+    /**
+     * How much of its mesh each 3D model keeps: "low" half (far away, crowds; smaller files), "mid" the usual, "high" all
+     * of it (close up; real-size people get their whole body, about 2 times the file). A model's name can choose its own
+     * ("woman!high"). A game with 3D models must choose: the asset engine makes none without it.
+     */
+    detail: '',
     /** Colours: a name from `library/looks.png`. */
     look: 'fresh',
     /** Background: a name from `library/scenes.png`, or a picture file such as "res/background.jpg". */

@@ -6,7 +6,11 @@
  * models take a name, not a #hex colour. A character's name may end in "/" and the moves the game plays
  * ("knight:blue/idle,run,die"); without them it gets DEFAULT_MOVES. A wardrobe (woman-wardrobe, man-wardrobe: one body,
  * many pieces) may list after "+" the pieces its file holds ("woman-wardrobe+crop-top,shorts,bob/idle,walk"); without
- * them it holds all. In a 2.5D game a name may end in "@90": the model turned that many degrees before it is drawn. */
+ * them it holds all. In a 2.5D game a name may end in "@90": the model turned that many degrees before it is drawn.
+ *
+ * Every model is made at a level of detail (DETAILS): the game's `"detail"` in game.json, or "!low", "!mid" or "!high"
+ * after the model's own name ("woman!high/idle,walk", "tree-oak!low"), which wins. The asset engine makes no model
+ * without one. */
 
 /** Where a game keeps the models the asset engine made. */
 export const MODELS = 'res/models';
@@ -21,6 +25,10 @@ export const DEFAULT_MOVES = ['idle', 'walk', 'run', 'jump', 'hit', 'die'];
 export const LOOPING_MOVES = ['idle', 'idle-2', 'walk', 'walk-2', 'walk-3', 'run', 'run-2', 'jump-air', 'talk', 'torch', 'crouch', 'crouch-walk',
     'sit', 'sit-talk', 'dance', 'push', 'sword-idle', 'pistol-idle', 'spell-idle', 'swim', 'swim-idle', 'drive'];
 
+/** How much of its mesh a model keeps: low = half (far away, crowds; a real-size person's body about 3,000 points),
+ * mid = the usual (a person 6,000), high = all of it, the whole source mesh (a person 13,380: close up). */
+export const DETAILS = ['low', 'mid', 'high'];
+
 /** @param {string} name */
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9-]+/g, '_').replace(/_+$/, '');
 
@@ -28,13 +36,14 @@ const slug = (name) => name.toLowerCase().replace(/[^a-z0-9-]+/g, '_').replace(/
 const listOf = (list) => (list === undefined ? [] : list.split(',').map((m) => m.trim()).filter(Boolean));
 
 /** The parts of a model name. @param {string} name
- * @returns {{ base: string, color: string, moves: string[], pieces: string[], turn: string | undefined }} */
+ * @returns {{ base: string, color: string, moves: string[], pieces: string[], turn: string | undefined, detail: string }} */
 export function nameParts(name) {
-    const [plain, turn] = name.split('@');
+    const detail = name.match(/!([a-z]*)/)?.[1] ?? '';
+    const [plain, turn] = name.replace(/![a-z]*/, '').split('@');
     const [named, moves] = plain.split('/');
     const [coloured, pieces] = named.split('+');
     const [base, color = ''] = coloured.split(':');
-    return { base, color, moves: listOf(moves), pieces: listOf(pieces), turn };
+    return { base, color, moves: listOf(moves), pieces: listOf(pieces), turn, detail };
 }
 
 /** The id of a model in the game's `models.json`. The engine names the file after it. @param {string} name */
@@ -52,10 +61,11 @@ export const spriteFile = (name) => `${SPRITES}/${modelId(name)}.png`;
 /** The asset engine request for a model name.
  * @param {string} name @param {Set<string>} [characters] The engine's character names: they need another kind of request.
  * @param {boolean} [real] At the size it has in life (a model's `real`, from the game's `"sizes": "real"`).
- * @returns {({ model: string } | { prop: string } | { character: string, moves: string[], pieces?: string[] }) & { color?: string, yaw_deg?: number, real?: boolean }} */
-export function modelRequest(name, characters = new Set(), real = false) {
-    const { base, color, moves, pieces, turn } = nameParts(name);
-    const extra = { ...(color && { color }), ...(Number(turn) && { yaw_deg: Number(turn) }) };
+ * @param {string} [detail] The game's level of detail (DETAILS); a "!high" in the name wins.
+ * @returns {({ model: string } | { prop: string } | { character: string, moves: string[], pieces?: string[] }) & { color?: string, yaw_deg?: number, real?: boolean, detail?: string }} */
+export function modelRequest(name, characters = new Set(), real = false, detail = '') {
+    const { base, color, moves, pieces, turn, detail: own } = nameParts(name);
+    const extra = { ...(color && { color }), ...(Number(turn) && { yaw_deg: Number(turn) }), ...((own || detail) && { detail: own || detail }) };
     if (characters.has(base)) return { character: base, moves: moves.length ? moves : DEFAULT_MOVES, ...(pieces.length && { pieces }), ...extra };
     return base.startsWith(PROP) ? { prop: base.slice(PROP.length), ...extra } : { model: base, ...extra, ...(real && { real: true }) };
 }
