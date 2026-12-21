@@ -91,6 +91,13 @@ People with real moves (run, walk, jump, hit, die…), for 3D games. There are t
   dark; hair: black, brown, chestnut, ginger, blonde, grey, pink, blue, purple; outfit (main colour), outfit2 (its other
   colours, or woman-crop's skirt) and shoes: colour names. It adds nothing to the game's size, so a crowd of 3 bodies and 7 looks gives 21
   people (`serve-3d` does this with `looks` in game.json).
+- **Many outfits in one file** (real size only): `woman-wardrobe` and `man-wardrobe` are one body with many pieces:
+  tops, bottoms, suits (a whole outfit), shoes and hair styles. After `+` the name lists the pieces the file holds, and the first
+  of each kind is worn at the start: `"woman-wardrobe+crop-top,shorts,jeans,sneakers,ponytail,bob/idle,walk"`. Each piece
+  adds to the file, so list only the ones the game shows (`npm run models -- woman-wardrobe` lists them all).
+  `dress(copy, { top: 'crop-top', bottom: 'jeans', hair: 'bob' })` from `parts/characters.js` changes what one copy wears
+  (`suit` is a whole outfit, instead of a top and a bottom; also `shoes`), then `restyle()` colours it (outfit: the
+  top or suit, outfit2: the bottom).
 
 In the game's code, `this.moves(model).play('run')` plays a move on a model from `this.addModel()`. idle, walk, run and the
 other moves that go on (talk, sit, crouch, dance, swim…) repeat; jump, hit and die play once and stay on their last frame. `play('die', { then: () => … })` does something when

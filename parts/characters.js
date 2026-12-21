@@ -4,22 +4,95 @@ import { LOOPING_MOVES, nameParts } from './models/names.js';
 
 /**
  * A copy of a loaded model to put in the game. A character (a model with a skeleton) needs its bones copied with it:
- * a plain `clone()` would leave every copy moving with the first one.
+ * a plain `clone()` would leave every copy moving with the first one. A wardrobe's copy wears the first piece of each
+ * kind that its name lists (`dress()` changes them).
  * @param {any} loaded What the asset cache holds for the model. @returns {THREE.Object3D}
  */
 export function copyOf(loaded) {
     const scene = /** @type {THREE.Object3D} */ (loaded.scene ?? loaded);
     let rigged = false;
     scene.traverse((o) => { rigged ||= /** @type {any} */ (o).isSkinnedMesh; });
-    return rigged ? cloneRigged(scene) : scene.clone(true);
+    const copy = rigged ? cloneRigged(scene) : scene.clone(true);
+    const wardrobe = wardrobeOf(copy);
+    if (wardrobe) dress(copy, Object.fromEntries(wardrobe.info.wear.map((/** @type {string} */ n) => [wardrobe.info.slots[n], n])));
+    return copy;
+}
+
+/** What one piece takes off when it is put on: a suit is a whole outfit, a top and a bottom. */
+const TAKES_OFF = /** @type {Record<string, string[]>} */ ({ suit: ['top', 'bottom'], top: ['suit'], bottom: ['suit'] });
+const SLOTS = ['top', 'bottom', 'suit', 'shoes', 'hair'];
+
+/** The body of a wardrobe's copy, its pieces by name and what the file says of them, or null. @param {THREE.Object3D} copy */
+function wardrobeOf(copy) {
+    /** @type {THREE.Mesh[]} */
+    const bodies = [];
+    /** @type {Map<string, THREE.Object3D>} */
+    const pieces = new Map();
+    copy.traverse((o) => {
+        if (o.userData?.wardrobe) bodies.push(/** @type {THREE.Mesh} */ (o));
+        if (o.userData?.piece) pieces.set(o.userData.piece, o);
+    });
+    const body = bodies[0];
+    return body ? { body, pieces, info: body.userData.wardrobe } : null;
 }
 
 /**
- * Repaints a real-size person (woman, man, woman-office...) in the game, so one model file gives many different people.
+ * Dresses a person from a wardrobe (woman-wardrobe, man-wardrobe): one file with many pieces, so one model gives
+ * many different people. `wear` names a piece for each kind of piece to change:
+ * - `top` and `bottom`, or `suit` (a whole outfit: it takes off the top and the bottom, and they take it off)
+ * - `shoes` and `hair`: their pieces (`restyle()` gives their colours)
+ * Kinds not named stay as they are; `hair: ''` takes the hair off. Only the pieces the model's name lists are in the
+ * file ("woman-wardrobe+crop-top,shorts,jeans,bob"). Colours: `restyle()` after it (its outfit colours the top or
+ * the suit, outfit2 the bottom).
+ * @param {THREE.Object3D} copy A copy of the character (from `copyOf()` or `addModel()`).
+ * @param {{ top?: string, bottom?: string, suit?: string, shoes?: string, hair?: string }} wear
+ * @returns {THREE.Object3D} the copy
+ */
+export function dress(copy, wear) {
+    const found = wardrobeOf(copy);
+    if (!found) {
+        console.warn('[kit] dress: this character has no pieces to put on (only woman-wardrobe and man-wardrobe do).');
+        return copy;
+    }
+    const { body, pieces, info } = found;
+    /** @type {Map<string, string>} kind → the piece worn */
+    const on = new Map();
+    for (const [name, mesh] of pieces) if (mesh.visible) on.set(info.slots[name], name);
+    for (const [slot, name] of Object.entries(wear)) {
+        if (!SLOTS.includes(slot)) {
+            console.warn(`[kit] dress: no kind of piece "${slot}". There are: ${SLOTS.join(', ')}.`);
+            continue;
+        }
+        if (!name) {
+            on.delete(slot);
+            continue;
+        }
+        if (info.slots[name] !== slot) {
+            const have = [...pieces.keys()].filter((n) => info.slots[n] === slot);
+            const why = info.slots[name] ? `"${name}" is a ${info.slots[name]}` : `add "${name}" to its name in game.json, after "+"`;
+            console.warn(`[kit] dress: no ${slot} "${name}" in this file (${why}). Its ${slot} pieces: ${have.join(', ') || 'none'}.`);
+            continue;
+        }
+        on.set(slot, name);
+        for (const off of TAKES_OFF[slot] ?? []) on.delete(off);
+    }
+    const worn = new Set(on.values());
+    for (const [name, mesh] of pieces) mesh.visible = worn.has(name);
+    // the skin under each worn piece is pulled in a little, so it does not come through the cloth when the person moves
+    const influences = body.morphTargetInfluences;
+    for (const [target, index] of Object.entries(body.morphTargetDictionary ?? {})) {
+        if (target.startsWith('tuck_') && influences) influences[index] = worn.has(target.slice(5)) ? 1 : 0;
+    }
+    return copy;
+}
+
+/**
+ * Repaints a real-size person (woman, man, woman-office, a wardrobe...) in the game, so one model file gives many different people.
  * `look` gives a colour for each part, by name:
  * - `skin`: fair, light, tan, brown or dark
  * - `hair`: black, brown, chestnut, ginger, blonde, grey, pink, blue or purple (or a colour name)
- * - `outfit`: the outfit's main colour; `outfit2`: its other colours, or the skirt of a crop top (woman-crop); `shoes`. A colour name: red,
+ * - `outfit`: the outfit's main colour; `outfit2`: its other colours, or the skirt of a crop top (woman-crop), or a wardrobe's
+ *   bottom (shorts, jeans, skirt); `shoes`. A colour name: red,
  *   blue, yellow, white, black... (the same names as "woman:red" in game.json)
  * Parts not named keep their colours. The shape and moves stay shared with the other copies; only the colours are the
  * copy's own. The small (chibi) people have no parts to repaint and stay as they are.
@@ -29,9 +102,12 @@ export function copyOf(loaded) {
  */
 export function restyle(copy, look) {
     let found = false;
+    // a wardrobe's pieces keep only their own parts and colours: the colour names and the rest are on its body
+    let shared = {};
+    copy.traverse((o) => { if (o.userData?.looks?.colours) shared = o.userData.looks; });
     copy.traverse((o) => {
         const mesh = /** @type {THREE.Mesh} */ (o);
-        const looks = mesh.userData?.looks;
+        const looks = mesh.userData?.looks && { ...shared, ...mesh.userData.looks };
         const part = mesh.geometry?.getAttribute('_part');
         const uv = mesh.geometry?.getAttribute('uv');
         if (!mesh.isMesh || !looks || !part || !uv) return;
@@ -66,6 +142,7 @@ export function restyle(copy, look) {
         for (const [name, attribute] of Object.entries(mesh.geometry.attributes)) geometry.setAttribute(name, attribute);
         geometry.setIndex(mesh.geometry.index);
         geometry.morphAttributes = mesh.geometry.morphAttributes;
+        geometry.morphTargetsRelative = mesh.geometry.morphTargetsRelative;
         geometry.boundingBox = mesh.geometry.boundingBox;
         geometry.boundingSphere = mesh.geometry.boundingSphere;
         const own = uv.clone();
