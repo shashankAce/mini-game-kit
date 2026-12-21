@@ -3,6 +3,7 @@ import { DEBUG, assetCache, Node } from 'mini-game-engine';
 import { AmbientLight3D, Camera3D, DirectionalLight3D, Group3D, ThreeSceneSystem } from 'mini-game-engine/3d';
 import { inspectModels, shape, tag } from '../adshell/inspect.js';
 import { KitGame } from './KitGame.js';
+import { Moves, copyOf } from './characters.js';
 import { files } from './pictures/index.js';
 import { paintScene } from './scenes.js';
 import { startGame } from './start.js';
@@ -38,6 +39,8 @@ export class Kit3DGame extends KitGame {
     sun = null;
     /** @type {AmbientLight3D | null} */
     ambient = null;
+    /** The characters' moves that play, updated every frame. @type {Set<Moves>} */
+    movers = new Set();
 
     get scene3D() { return /** @type {THREE.Scene} */ (/** @type {any} */ (this).sceneSystem3D.scene); }
 
@@ -142,11 +145,12 @@ export class Kit3DGame extends KitGame {
     model(name, size) {
         const loaded = assetCache?.getAsset(`model:${name}`);
         if (!loaded) throw new Error(`[kit] The 3D model "${name}" is not loaded. Is it written in game.json, and is it one of the asset engine's models?`);
-        const copy = /** @type {THREE.Object3D} */ (loaded.scene ?? loaded).clone(true);
+        const copy = copyOf(loaded);
         const box = new THREE.Box3().setFromObject(copy);
         const across = Math.max(...box.getSize(new THREE.Vector3()).toArray()) || 1;
         copy.position.sub(box.getCenter(new THREE.Vector3()));
         const holder = new THREE.Group();
+        holder.name = name;
         holder.add(copy);
         holder.scale.setScalar(size / across);
         return holder;
@@ -172,6 +176,32 @@ export class Kit3DGame extends KitGame {
         return { name, node, model, hit };
     }
 
+    /**
+     * The moves of a character in the game, to play them: `this.moves(hero).play('run')`. Works on what `addModel()` or
+     * `model()` gave, and on a copy a game made itself with `copyOf()` (then give the name too). Asking again for the
+     * same character gives the same moves.
+     * @param {Model3D | THREE.Object3D} target @param {string} [name] The model name in game.json, when the target has no name.
+     * @returns {Moves}
+     */
+    moves(target, name) {
+        const root = /** @type {THREE.Object3D} */ ('model' in target && 'hit' in target ? target.model : target);
+        const known = /** @type {Moves | undefined} */ (root.userData.kitMoves);
+        if (known) return known;
+        const named = name ?? ('name' in target && typeof target.name === 'string' ? target.name : root.name);
+        const loaded = /** @type {any} */ (assetCache?.getAsset(`model:${named}`));
+        if (!loaded?.animations?.length) throw new Error(`[kit] "${named}" has no moves: only characters move (npm run models -- knight lists them).`);
+        const moves = new Moves(root, loaded.animations, named);
+        root.userData.kitMoves = moves;
+        this.movers.add(moves);
+        return moves;
+    }
+
+    /** Plays the characters' moves, also after the end, so the characters stay alive behind the end card. @param {number} dt */
+    update(dt) {
+        for (const m of this.movers) if (m.root.parent) m.update(dt); // a character not in the game stands still
+        super.update(dt);
+    }
+
     /** @param {Model3D} m @param {number} x @param {number} y @param {number} [z] */
     moveModel(m, x, y, z = m.model.position.z) {
         m.model.position.set(x, y, z);
@@ -180,6 +210,8 @@ export class Kit3DGame extends KitGame {
 
     /** @param {Model3D} m */
     removeModel(m) {
+        const moves = /** @type {Moves | undefined} */ (m.model.userData.kitMoves);
+        if (moves) this.movers.delete(moves);
         m.model.removeFromParent(); // copies share their mesh with the loaded model, which stays for the next copy
         m.hit.removeFromParent(true);
         m.node.removeFromParent(true);

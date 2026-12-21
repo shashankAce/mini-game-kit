@@ -82,6 +82,7 @@ All pictures, colours and texts can be changed to yours. An idea is only a start
 | <img src="ideas/gem-hunt.webp" width="130"> | **Gem Hunt**<br>Find the blue gems hidden in a pile of treasure. | `gem-hunt` |
 | <img src="ideas/medieval-3d.webp" width="130"> | **Medieval 3D**<br>A 3D castle town to build a game in. As it comes: collect the coins. | `medieval-3d` |
 | <img src="ideas/medieval-iso.webp" width="130"> | **Medieval 2.5D**<br>An isometric castle town to build a game in. As it comes: collect the coins. | `medieval-iso` |
+| <img src="ideas/crowd-rush.webp" width="130"> | **Crowd Rush**<br>Slide a running crowd through the better gates (+5, x2) and beat the giant at the end of the road. | `crowd-rush` |
 
 ## Children and learning
 
@@ -109,5 +110,11 @@ All pictures, colours and texts can be changed to yours. An idea is only a start
 | <img src="ideas/forest-3d.webp" width="130"> | **Forest 3D**<br>A 3D forest clearing to build a game in. As it comes: pick the mushrooms.<br>*Also suits: Mobile games* | `forest-3d` |
 | <img src="ideas/forest-iso.webp" width="130"> | **Forest 2.5D**<br>An isometric forest clearing to build a game in. As it comes: pick the mushrooms.<br>*Also suits: Mobile games* | `forest-iso` |
 | <img src="ideas/fox-trail.webp" width="130"> | **Fox Trail**<br>Walk a fox through a 3D forest, round a lake and rocks, to pick the mushrooms.<br>*Also suits: Travel, Mobile games* | `fox-trail` |
+
+## Restaurants
+
+| | Game | Name to use |
+|---|---|---|
+| <img src="ideas/diner-rush.webp" width="130"> | **Diner Rush**<br>Run a 3D diner: the cook makes the dish, the waiter carries it to the guest before they leave.<br>*Also suits: Food delivery, Mobile games* | `diner-rush` |
 
 <!-- Written by "npm run check -- ideas" from ideas.json. Change that file, not this one. -->

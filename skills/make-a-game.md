@@ -30,7 +30,7 @@ without them if not. Later requests do not wait for files: see "Be quick with sm
 npm run new -- <name> <idea or game type>
 ```
 
-For a real 3D game, the type is `pop-3d`, `world-3d` when it happens in a place (a restaurant, a street, a forest, a town), or `farm-3d` for a farm, idle or tycoon game. Other 3D rules need code in the project; `game.json` alone cannot turn a 2D
+For a real 3D game, the type is `pop-3d`, `world-3d` when it happens in a place (a restaurant, a street, a forest, a town), `serve-3d` for a restaurant with a cook and a waiter that move, or `farm-3d` for a farm, idle or tycoon game. Other 3D rules need code in the project; `game.json` alone cannot turn a 2D
 type into a 3D game.
 
 **Then start the live preview yourself, right away, and leave it running**, in the background if your tool can, so the
@@ -52,6 +52,31 @@ npm run say -- <name> Making the coins gold
 A line at the bottom of the game shows it, with what just reloaded and every problem the kit found (a wrong name in
 `game.json`, a picture it could not make, the game stopping). If the user says something looks wrong there, read
 that line first.
+
+## 2b. Agree on the look first (games with a place)
+
+For a game in a place (a 3D or 2.5D restaurant, shop, street, farm, a tycoon game) or with people that move, agree on
+how it looks **before** working on the rules. The user sees an unfinished game and says what to change; that is much
+cheaper than changing a finished one. Ask one question at a time, with `npm run choose` where it can show the options.
+
+1. **The world.** Open top or closed room (`set-dressing.md`), and where it is: a city street, a beach, a park, a mall.
+   Build the place in `game.json` (`things`), following `set-dressing.md`. Fill the screen: the floor reaches its
+   edges, empty corners get props.
+2. **Sizes are real.** Put `"sizes": "real"` under `"game"` in `game.json`: every model then has the size it has in
+   life, next to people that are real size (`game-types.md`, "3D"). Make something bigger with its `size` only when
+   the user asks for it.
+3. **Show the layout** in the preview and ask: "Does the place look good? What would you change?" Change it and ask
+   again until the user says it looks good. A game type built in code shows its place and people before its rules
+   are written.
+4. **The camera.** Offer two or three views: `npm run choose -- <name> "Which view?" 'Near::{"game":{"view":{...}}}' ...`
+   (near and low, further and higher, another side). Keep the floor reaching the screen edges in each.
+5. **People and outfits.** Offer looks for the staff and the customers (`game-types.md`, "Characters that move":
+   skin, hair, outfit colours). Short sleeves first; long sleeves only when asked.
+6. **Props.** Offer two or three sets for the same spots (plants and benches, or shelves and crates).
+7. **Then the rules, in small steps.** Add a few things (the customers' wishes, the score, the end), then ask "Does the
+   game look good so far?" and go on. Every pick is written in `game.json`, so nothing is chosen twice.
+
+Light cannot be chosen yet: every 3D game has the same light. Say so if asked.
 
 ## 3. Make it theirs
 
@@ -111,7 +136,8 @@ the game is played. For those:
    `projects/<name>/src/`. Use the kit's helpers for pictures and text (`this.add`, `this.write`: they use the game's
    look), `place(view)` to keep it in place on every screen, and the engine's features for the rest (look one up in its
    `AI_GUIDE.md` when you need it). Do not study the kit's own code (`adshell/`, `parts/`) to match it exactly. In a 3D
-   game, `this.addModel()`, `this.moveModel()` and `this.removeModel()` put models in and move them.
+   game, `this.addModel()`, `this.moveModel()` and `this.removeModel()` put models in and move them, and
+   `this.moves(model).play('run')` makes a character move (`game-types.md`, "Characters that move").
 2. Do what was asked with what you have. Words without a file ("add our logo, XYZ GAMES") become text in the game's
    style; then offer to use their logo file instead. When the spot holds something already, keep it and put the new
    thing just beside it, unless they said to replace it.
@@ -136,6 +162,10 @@ network. Those files are made on the build server, with the key in the kit's `.e
 1. Fix every problem it lists and run it again. Change `game.json` first; change code only if the message names a code file.
 2. **Open `projects/<name>/check/all.png` and look at it.** Is any text cut off or too small? Do the pieces stand out from
    the background? Does it look like the brand? Fix what is wrong and check again.
+3. **A file is too big for one network** (Meta allows 2 MB): give that network its own settings in `game.json`, at the
+   top level, such as `"networks": {"meta": {"game": {"customers": ["woman-crop"]}}}`. They are put on top of the
+   settings for that network only, and models only the other settings use are left out of its file. The other networks
+   keep everything. Each network with its own settings is a separate build.
 
 ## 5. Hand it over
 

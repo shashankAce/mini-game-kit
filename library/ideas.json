@@ -649,6 +649,22 @@
         "hook": "Help the fox find the mushrooms!",
         "game": { "view": { "turn": -20, "tilt": 50, "across": 10, "follow": true } }
       }
+    },
+    {
+      "id": "crowd-rush",
+      "type": "runner",
+      "name": "Crowd Rush",
+      "brands": ["Mobile games"],
+      "what": "Slide a running crowd through the better gates (+5, x2) and beat the giant at the end of the road.",
+      "settings": {}
+    },
+    {
+      "id": "diner-rush",
+      "type": "serve-3d",
+      "name": "Diner Rush",
+      "brands": ["Restaurants", "Food delivery", "Mobile games"],
+      "what": "Run a 3D diner: the cook makes the dish, the waiter carries it to the guest before they leave.",
+      "settings": {}
     }
   ]
 }

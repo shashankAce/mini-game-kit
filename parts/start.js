@@ -13,6 +13,12 @@ import { SOUNDS, soundFile } from './sounds.js';
 
 /** Settings every game has, next to its own. All of them go under `"game"` in `game.json`. */
 const COMMON = {
+    /**
+     * How big the 3D models (and a 2.5D game's pictures of them) are: "real" gives each thing the size it has in life
+     * (a table 0.75 m high, a burger 0.13 m, a car 4.6 m long), next to people that are real size; "own" keeps each
+     * model pack's size, where chunky packs make food and furniture much bigger. A thing's `size` makes it bigger still.
+     */
+    sizes: 'own',
     /** Colours: a name from `library/looks.png`. */
     look: 'fresh',
     /** Background: a name from `library/scenes.png`, or a picture file such as "res/background.jpg". */
@@ -169,7 +175,7 @@ export async function startGame(settings, Game, { pictures, assets = [], engine 
     const ownPictures = [...new Set(texts(game))].filter((t) => /^res\/.+\.(png|jpe?g|webp|svg|gif)$/i.test(t));
     const [named, models, sprites] = await Promise.all([
         gamePictures([...new Set([...texts(game), ...Game.pictures(game, findLook(game.look)), 'question'])]),
-        engine?.enable3D ? gameModels([...new Set(texts(game))]) : [],
+        engine?.enable3D ? gameModels([...new Set(Game.models(game) ?? texts(game))]) : [],
         gameSprites([...new Set(Game.sprites(game))]),
     ]);
     const list = [

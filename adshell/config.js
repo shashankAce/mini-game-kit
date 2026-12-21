@@ -56,6 +56,12 @@ export const DEFAULTS = {
     },
     /** The game's own settings. The shell does not read them. */
     game: {},
+    /**
+     * Settings for one ad network only, on top of the rest when its files are made: `{ "meta": { "game": { ... } } }`.
+     * For a network with a smaller limit, such as Meta's 2 MB. Models it no longer uses are left out of that network's
+     * files; it can use only models the game already uses (tools/build.mjs).
+     */
+    networks: {},
 };
 
 /** @typedef {typeof DEFAULTS} PlayableConfig */
@@ -76,7 +82,7 @@ function merge(base, over, path, warn) {
         const name = path + key;
         const was = base[key];
         const now = over[key];
-        if (name === 'game') { out.game = now; continue; }
+        if (name === 'game' || name === 'networks') { out[name] = now; continue; }
         if (!(key in base)) { warn(`game.json: "${name}" is not a setting.`); continue; }
         if (typeof was !== typeof now || Array.isArray(was) !== Array.isArray(now)) {
             warn(`game.json: "${name}" should be ${Array.isArray(was) ? 'a list' : `a ${typeof was}`}.`);

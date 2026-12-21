@@ -129,7 +129,9 @@ export function image(parent, picture, x = 0, y = 0) {
 export function text(parent, value, style) {
     const node = new Node(style.x ?? 0, style.y ?? 0);
     node.width = style.width;
-    node.height = style.height;
+    // room for at least one line with its outline: a shorter box makes the label shrink the text to nothing
+    const outline = style.outline ? style.size * 0.16 : 0;
+    node.height = Math.max(style.height, style.size * 1.2 + outline + 6);
     const label = node.addComponent(Label);
     label.fontFamily = style.font;
     label.fontSize = style.size;

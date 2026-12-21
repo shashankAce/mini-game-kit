@@ -43,6 +43,16 @@ export class KitGame extends Scene {
         return [];
     }
 
+    /**
+     * The settings that are 3D models, for a 3D game: only these are made and packed. Without it every text in the settings
+     * that is also a model's name is taken (so "seat": "chair" or a shirt colour "orange" would pack a chair and an
+     * orange). A game type that knows its models lists them here.
+     * @param {Record<string, any>} settings @returns {string[] | null}
+     */
+    static models(settings) {
+        return null;
+    }
+
     /** @type {{ node: Node, vx: number, vy: number, spin: number, age: number, life: number, gravity: number }[]} */
     sparks = [];
     shakeTime = 0;

@@ -23,6 +23,8 @@ with explanations, is the `static settings` block at the top of the game's `src/
 | `world-iso` | the same in 2.5D (isometric) | the look of a 3D place in an ad about a quarter of the size; it does not turn | `things`, `collect`, `ground`, `view`, `play`, `icon` |
 | `farm-3d` | walks a farm: picks carrots, makes juice, sells it and opens juice stands | farming, idle and tycoon games, food and drink | `stalls`, `prices`, `startCash`, `juicePrice`, `speed`, `models` |
 | `forest-trail` | taps the ground to walk a fox through a 3D forest and pick up mushrooms | nature, outdoors, travel, adventure and exploring games | `terrain`, `hills`, `lakes`, `trails`, `scatter`, `things`, `player`, `collect`, `view` |
+| `runner` | slides a running crowd through gates that add or take away runners, then beats a giant | mobile games, sports, anything about "more is better" | `hero`, `start`, `speed`, `gates`, `boss`, `road`, `scenery`, `view` |
+| `serve-3d` | taps a waiting customer in a 3D diner: the cook makes the dish, the waiter carries it to the table | restaurants, cafes, food delivery, tycoon and idle games | `menu`, `customers`, `looks`, `goal`, `patience`, `waiter`, `chef`, `stations`, `pass`, `things` |
 
 Colours, background, sounds, music and font work the same in all of them: see `art.md`.
 
@@ -59,9 +61,62 @@ first time the game runs, as it does pictures.
 - **Another colour:** `"mug:red"`, `"prop-gem:purple"`. Colours are names from the asset engine's palette (the command
   lists them), not `#hex`. For a brand colour, take the closest name (`red` for a brand red) and tell the user it is
   the closest; the exact colour can still go in `theme` (`art.md`).
+- **Real sizes:** `"sizes": "real"` under `"game"` gives every model the size it has in life: a table 0.75 m high
+  and 1 m across, a fridge 1.8 m, a burger 0.13 m, a car 4.6 m long. Without it each model pack has its own scale,
+  and chunky packs make food and furniture two to five times too big. Use it in any game with real-size people, and
+  in 2.5D games (their pictures are drawn from the same models). A thing's `size` makes it bigger still. Walls, roads,
+  buildings, trees and boats keep their own size. Changing it changes the layout: tables get smaller, so chairs move.
 - `avoidEvery: 4` makes one in four something to avoid; higher means fewer.
 - `icon` (the counter) is still a picture name, as in the 2D types.
 - The assets panel's Variants offers other colours, versions and similar models.
+
+## Characters that move
+
+People with real moves (run, walk, jump, hit, die…), for 3D games. There are two kinds; use one kind in a game:
+
+- **Small and chunky:** `knight`, `barbarian`, `mage`, `ranger`, `rogue` and `rogue-hooded`.
+- **Real size** (about 1.6–1.75 m, modern clothes): `woman`, `man`, `woman-sport`, `man-worker`, `woman-office`,
+  `waitress` (short skirt), `woman-crop` (crop top with short sleeves and a mini skirt) and `man-older`. They have more moves: also talk, sit, sit-talk, crouch, crouch-walk, dance, push, pick-up, punch, roll,
+  sword, shoot, spell, swim, drive and more.
+
+`npm run models -- knight` (or `woman`) lists them and every move. They go in `game.json` like any model name:
+
+- `"knight"` gets the moves idle, walk, run, jump, hit and die.
+- `"knight/idle,run,die"` gets only these. Each move adds a few KB; ask for the ones the game plays.
+- `"knight:blue/idle,run"` also gives it a blue cape (the hood or scarf on the others; the main clothes on the real-size
+  people). Good for teams.
+- A wrong move name shows in the preview's bottom line, with the moves there are.
+- **Many different people from one file** (real size only): `restyle(copy, { skin: 'dark', hair: 'pink', outfit: 'yellow',
+  outfit2: 'white' })` from `parts/characters.js` repaints one copy while the game plays. Skin: fair, light, tan, brown,
+  dark; hair: black, brown, chestnut, ginger, blonde, grey, pink, blue, purple; outfit (main colour), outfit2 (its other
+  colours, or woman-crop's skirt) and shoes: colour names. It adds nothing to the game's size, so a crowd of 3 bodies and 7 looks gives 21
+  people (`serve-3d` does this with `looks` in game.json).
+
+In the game's code, `this.moves(model).play('run')` plays a move on a model from `this.addModel()`. idle, walk, run and the
+other moves that go on (talk, sit, crouch, dance, swim…) repeat; jump, hit and die play once and stay on their last frame. `play('die', { then: () => … })` does something when
+it has ended, and `{ speed: 1.5 }` plays it faster. A game that makes its own copy of a model (as `world-3d` and
+`forest-trail` do) uses `copyOf(loaded)` from `parts/characters.js`, then `this.moves(copy, name)`. In `forest-trail`,
+a character as the `player` walks and stands by itself.
+
+Moves stay in place: the game moves the character, and the move only moves its arms and legs. Characters face +z, so
+in `world-3d` turn 0 faces the camera.
+
+**People that look real** (learned on `serve-3d`; its `src/Serve3DGame.js` has all of these to copy):
+
+- **Smooth walking:** find the way on a grid, then walk a smooth curve through it (not straight lines with sharp
+  corners); speed up at the start, slow down before stopping, turn along the way, and play the walk faster or slower
+  with the speed, so the feet do not slide.
+- **Carrying:** the legs come from walk or idle and the arms are held still from a move that holds them out (`drive`).
+  The thing carried follows the hand bones, so it never floats in front of the person.
+- **Putting down and picking up:** play the hand move (`pick-up`, backwards for putting down) and let go at the moment
+  the hands are lowest, where the hands are. Stand clear of the table's edge first, measured from how far the move
+  leans the body forward, so nobody walks into the table and the dish stays where it was put.
+- **Busy people:** the staff always do something (prepare at a worktable, walk back to their place); nobody stands
+  still for long.
+
+**Size:** each kind of character adds about 200–270 KB to the ad (a real-size person 300–410 KB). Copies of the same one cost nothing: a crowd of 30
+knights costs as much as one knight. An ad for a network with a 2 MB limit (Meta) fits about 2 kinds, such as a hero and
+a boss; `npm run check` says when it is over.
 
 ## 3D places (`world-3d`)
 
@@ -129,6 +184,62 @@ How to lay out a forest:
 Other rules (chop trees, find animals, a race along the trail) are code in the project's `src/ForestGame.js`:
 `this.put(thing)` stands a model on the land, `this.heightAt(x, z)` is the land's height, `this.walk([x, z])` sends the
 player there round everything in the way, and `this.route(from, to)` gives the way without walking it.
+
+## The runner (`runner`)
+
+A crowd of characters runs down a road by itself. The player slides a finger left and right; each pair of gates across
+the road changes the count (`+5`, `-4`, `x2`, `/3`). At the end a giant waits with a strength number: the crowd runs into
+it one by one, and wins if any are left when the giant reaches 0. Everything is in `game.json`:
+
+- `hero`: the character the crowd is made of, a moving one with `idle` and `run` (`"knight:blue/idle,run"`), and its
+  `height` in metres. `start`: how many at the start. `speed`: metres a second. `maxShown`: most drawn at once (more
+  are counted, not drawn: each drawn runner costs speed on a phone).
+- `gates`: `{ "at": 18, "left": "+5", "right": "x2" }`, `at` in metres down the road. `+` and `x` are blue, `-` and
+  `/` red. The hand always shows the better side.
+- `boss`: `model` (a character with `idle`, `hit`, `die`), `height`, `strength`, and `at` (metres; past the last gate).
+- `road`: `width`, `color`, `lines`, `grass`. `scenery`: `models` beside the road, one every `every` metres, `seed` for
+  another layout. `view`: `tilt` (how much the camera looks down; below 25 shows sky), `across` (metres across the
+  screen), `low` (how low the crowd is on the screen). `colors`: `good` and `bad` gates.
+
+How to make a level:
+
+1. **Work out the best path** with the numbers: following the hand takes the better side of each gate. The best count
+   at the end must beat `boss.strength`, and a wrong choice or two should not. Sample: 4, +5 = 9, x3 = 27, +10 = 37,
+   x2 = 74 against a giant of 50.
+2. **A gate every 20 to 25 metres** at `speed` 8 gives a choice every 3 seconds; the sample is won in about 17 s.
+3. **Two character kinds at most** (the crowd and the giant): each is about 250 KB, and the ad is about 1.7 MB.
+
+Other rules (things to dodge, coins, a finish line instead of a giant) are code in the project's `src/RunnerGame.js`:
+`applyGate(op, n)` works out a gate, `this.stand(model, x, z, turn, size)` puts a model by the road, `this.travelled` is
+how far the crowd is, `this.count` how many run.
+
+## The diner (`serve-3d`)
+
+A 3D restaurant that fills the screen, with people that move. Customers walk in and sit; a bubble shows the dish they
+want. The player taps the customer: the cook walks to the dish's station (the oven, the fridge, the stove), makes it,
+puts it on the pass counter; the waiter picks it up, carries it in both hands and puts it on the table. Everything is
+in `game.json`:
+
+- `menu`: `{ "model": "burger", "icon": "burger", "from": "stove" }`: the 3D dish, the picture in the bubble, and the
+  station it is made at. `stations`: a spot in front of each station and which way to face.
+- `waiter` and `chef`: real-size people with `idle`, `walk`, `interact`, `drive` (the arms that hold) and `pick-up`
+  (also played backwards to put down). `look` gives the waiter's colours. `pass`: the counter top and where each of them stands.
+- `customers`: the bodies, in turn (with `sit-down`, `sit`, `sit-talk`, `stand-up`), and `looks`: their colours, in
+  turn. 3 bodies and 7 looks give 21 different people from 3 files. The waiter may use the same body as a customer: one file.
+- `things`: the room (walls, tables, chairs, kitchen). A model with `chair` in its name is a seat at the nearest table.
+- `goal`, `patience`, `every`, `eat`, `view` (keep the floor reaching the screen edges).
+
+Each person file is about 250 KB. The template's `game.json` has `"networks": {"meta": ...}` with one customer body, so
+Meta gets a 1.9 MB file (limit 2 MB) and the others about 2.4 MB with all bodies (Google 0.9 MB). Keep that when you add
+people.
+
+A 3D game whose settings have text that is not a model (`"seat": "chair"`, a colour, an icon) lists its real models in
+`static models(settings)` in its game class, as `Serve3DGame` does. Without it, every text that matches a model name is
+packed into the file.
+
+Other rules (tips, more cooks, a queue at the door) are code in the project's `src/Serve3DGame.js`: `reach()` makes a
+person stand at a table top and play a hand move, `putDown()` leaves a dish there, `walk()` follows a smooth path round
+the furniture.
 
 ## 2.5D places (`world-iso`)
 

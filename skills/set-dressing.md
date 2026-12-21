@@ -82,6 +82,34 @@ Learned on the sushi bar, where the first three tries all had mistakes:
     remove the ones that never do. It makes the game lighter to draw, though the pack size depends on how many *different*
     models there are, not how many copies. Stay under 2 MB: every new vehicle or building model is about 90 KB.
 
+### A tycoon place with rooms
+
+How tycoon games lay out a restaurant, hotel or shop seen from above (use the ideas, never copy a game's look):
+
+31. **The building stands on its own block**: a lawn or yard round it with hedges and a few trees, and the street along
+    two sides meeting at a crossing (not round all four sides: rule 15). Parking spots, lamps, benches and bins on the
+    pavement; neighbour buildings across the street fill the screen edges.
+32. **Each room has its own job, floor colour and door**: the entrance with a front desk where customers wait in a
+    line, the dining room, the kitchen, a staff room or office, storage. Rooms touch each other and share walls.
+33. **People enter through the entrance**, walk through the rooms in the order of the work, and staff stay in their rooms.
+34. **Rooms not yet bought** are shown closed (a roof on them, or greyed) so the player sees what is next.
+35. **Work in progress is a ring** over the room or the person doing it.
+
+### A place where people work
+
+Learned on the diner (`serve-3d`):
+
+36. **The camera is near and the floor fills the screen.** No floating slab of world with empty sky round it: the floor
+    and the ground outside reach every edge of the screen. The view stays still; it never turns by itself.
+37. **Keep the space by the kitchen for the staff.** The customers' tables go on the far side of the room; nothing of
+    theirs within about 1.5 m of the kitchen counters, so the cook and the waiter have room to walk and turn.
+38. **Every thing made has a source.** Cold things come from the fridge, hot ones from the oven or stove; the cook makes
+    them there and puts them on a pass counter between kitchen and dining room, and the waiter takes them from it.
+39. **The setting decides the props.** A restaurant in a city has pavement, lamps and other buildings round it, never
+    trees, bushes and rocks as if it stood in a forest.
+40. **Bubbles and icons are sized in metres**, next to the people, so they keep their size on a full screen; an order
+    icon is about as wide as a person's shoulders, not bigger.
+
 ## Which way is `turn`
 
 For a chair: `0` faces the front (`+z`), `90` faces right (`+x`), `180` faces the back (`-z`), `-90` faces left (`-x`).

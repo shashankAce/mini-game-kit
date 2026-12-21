@@ -1,9 +1,11 @@
 /** How a 3D model name such as "mug", "mug:red" or "prop-bomb:black" maps to the asset engine: the request that makes it
  * and the file it is saved as. Used by the game and by the kit's tools, so it must not import the engine.
  *
- * A name is one of the engine's models, or `prop-` and one of its simple game props (coin, gem, bomb…). After a colon
- * comes a colour from the engine's palette (red, blue, gold, black…): models take a name, not a #hex colour. In a 2.5D game
- * a name may end in "@90": the model turned that many degrees before it is drawn. */
+ * A name is one of the engine's models, one of its characters (people that move: "knight"), or `prop-` and one of its
+ * simple game props (coin, gem, bomb…). After a colon comes a colour from the engine's palette (red, blue, gold, black…):
+ * models take a name, not a #hex colour. A character's name may end in "/" and the moves the game plays
+ * ("knight:blue/idle,run,die"); without them it gets DEFAULT_MOVES. In a 2.5D game a name may end in "@90": the model
+ * turned that many degrees before it is drawn. */
 
 /** Where a game keeps the models the asset engine made. */
 export const MODELS = 'res/models';
@@ -11,8 +13,24 @@ export const MODELS = 'res/models';
 /** Names that start with this are the engine's simple props, not its models. */
 export const PROP = 'prop-';
 
+/** The moves a character gets when its name lists none. Each move adds a few KB to the file. */
+export const DEFAULT_MOVES = ['idle', 'walk', 'run', 'jump', 'hit', 'die'];
+
+/** Moves that repeat by themselves. The others play once and stop on their last frame. */
+export const LOOPING_MOVES = ['idle', 'idle-2', 'walk', 'walk-2', 'walk-3', 'run', 'run-2', 'jump-air', 'talk', 'torch', 'crouch', 'crouch-walk',
+    'sit', 'sit-talk', 'dance', 'push', 'sword-idle', 'pistol-idle', 'spell-idle', 'swim', 'swim-idle', 'drive'];
+
 /** @param {string} name */
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9-]+/g, '_').replace(/_+$/, '');
+
+/** The parts of a model name. @param {string} name
+ * @returns {{ base: string, color: string, moves: string[], turn: string | undefined }} */
+export function nameParts(name) {
+    const [plain, turn] = name.split('@');
+    const [named, moves] = plain.split('/');
+    const [base, color = ''] = named.split(':');
+    return { base, color, moves: moves === undefined ? [] : moves.split(',').map((m) => m.trim()).filter(Boolean), turn };
+}
 
 /** The id of a model in the game's `models.json`. The engine names the file after it. @param {string} name */
 export const modelId = (name) => `model_${slug(name)}`;
@@ -26,11 +44,13 @@ export const SPRITES = 'res/sprites';
 /** The file of a sprite, inside the game's folder. @param {string} name */
 export const spriteFile = (name) => `${SPRITES}/${modelId(name)}.png`;
 
-/** The asset engine request for a model name. @param {string} name
- * @returns {({ model: string } | { prop: string }) & { color?: string, yaw_deg?: number }} */
-export function modelRequest(name) {
-    const [plain, turn] = name.split('@');
-    const [base, color] = plain.split(':');
+/** The asset engine request for a model name.
+ * @param {string} name @param {Set<string>} [characters] The engine's character names: they need another kind of request.
+ * @param {boolean} [real] At the size it has in life (a model's `real`, from the game's `"sizes": "real"`).
+ * @returns {({ model: string } | { prop: string } | { character: string, moves: string[] }) & { color?: string, yaw_deg?: number, real?: boolean }} */
+export function modelRequest(name, characters = new Set(), real = false) {
+    const { base, color, moves, turn } = nameParts(name);
     const extra = { ...(color && { color }), ...(Number(turn) && { yaw_deg: Number(turn) }) };
-    return base.startsWith(PROP) ? { prop: base.slice(PROP.length), ...extra } : { model: base, ...extra };
+    if (characters.has(base)) return { character: base, moves: moves.length ? moves : DEFAULT_MOVES, ...extra };
+    return base.startsWith(PROP) ? { prop: base.slice(PROP.length), ...extra } : { model: base, ...extra, ...(real && { real: true }) };
 }
