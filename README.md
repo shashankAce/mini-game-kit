@@ -66,6 +66,11 @@ npm run setup
 
 Your games are in `projects/`, which Git ignores, so an update never touches them.
 
+## If something fails
+
+When a call to our servers fails, the kit notes it in `kit-errors.log` in the kit's folder (the time, the call and the
+message, never your key). Send that file to the person who gave you the key.
+
 ## What is where
 
 | Folder | What it holds |

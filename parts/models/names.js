@@ -9,7 +9,7 @@
  * them it holds all. In a 2.5D game a name may end in "@90": the model turned that many degrees before it is drawn.
  *
  * Every model is made at a level of detail (DETAILS): the game's `"detail"` in game.json, or "!low", "!mid" or "!high"
- * after the model's own name ("woman!high/idle,walk", "tree-oak!low"), which wins. The asset engine makes no model
+ * after the model's own name ("woman!high/idle,walk", "tree-autumn!low"), which wins. The asset engine makes no model
  * without one. */
 
 /** Where a game keeps the models the asset engine made. */

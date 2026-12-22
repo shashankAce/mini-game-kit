@@ -165,8 +165,9 @@ network. Those files are made on the build server, with the key in the kit's `.e
    the background? Does it look like the brand? Fix what is wrong and check again.
 3. **A file is too big for one network** (Meta allows 2 MB): give that network its own settings in `game.json`, at the
    top level, such as `"networks": {"meta": {"game": {"customers": ["woman-crop"]}}}`. They are put on top of the
-   settings for that network only, and models only the other settings use are left out of its file. The other networks
-   keep everything. Each network with its own settings is a separate build.
+   settings for that network only; `"networks": {"meta": {"game": {"detail": "low"}}}` makes every model lighter there (except one whose name has its own "!").
+   A model that only the other settings name is left out of its file, but one still named anywhere in the network's
+   settings stays, so do not keep a second list of models in the main settings. The other networks keep everything. Each network with its own settings is a separate build.
 
 ## 5. Hand it over
 

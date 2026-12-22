@@ -17,7 +17,8 @@ results in terms of their game, not the code.
      `ASSET_KEY=<their key>` in a file named `.env` in the kit's folder (Git ignores it), then run `npm run setup`
      again. Never put the key in any other file, a commit or a message.
    - **The key is switched off or not accepted:** tell the user to ask the person who gave it to them.
-   - **A server cannot be reached:** tell the user, and try again later; nothing in the kit needs changing.
+   - **A server cannot be reached:** tell the user, and try again later; nothing in the kit needs changing. The file
+     `kit-errors.log` lists what failed (never the key): the user can send it to the person who gave them the key.
    When it says "Everything is ready", tell the user and ask what game they want (or offer three ideas, below).
 2. A folder, tool or part that is not in the kit does not exist: say so instead of inventing it.
 
