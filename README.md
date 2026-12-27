@@ -89,5 +89,5 @@ message, never your key). Send that file to the person who gave you the key.
 ## Licence
 
 Free to use for making your own games, also paid ones; the games you make are yours. The kit and the engine may not
-be shared, changed, reverse engineered or resold. The kit: [LICENSE.md](LICENSE.md). Mini Game Engine:
+be shared, changed or resold. The kit: [LICENSE.md](LICENSE.md). Mini Game Engine:
 [ENGINE-LICENCE.md](ENGINE-LICENCE.md).

@@ -1,6 +1,6 @@
 # Mini Game Kit Licence
 
-Version 1.0, 20 December 2026
+Version 1.1, 28 December 2026
 
 Copyright (c) 2026 shashankAce (https://github.com/shashankAce). All rights reserved, except as this licence says.
 
@@ -28,10 +28,9 @@ You may not, and may not help or let anyone else:
 1. **Share or publish the Kit**, in whole or in part, other than by linking to its official repository. Forks made on
    GitHub are allowed only as GitHub's terms require, and give no other rights.
 2. **Sell, rent, lend or sublicense the Kit**, or offer it, or a service built on it, as your own product.
-3. **Change the compiled tools** (the files in `tools/`), or decompile, disassemble, unscramble or reverse engineer
-   them, or try to get their source, except where the law allows this in spite of this licence.
-4. **Get around the Kit's protections**: the keys, the signed calls to our servers, the preview engine's pass, the
-   limits on use, or the marks in built games.
+3. **Use the compiled tools** (the files in `tools/`) in any way other than running them, unchanged, as the Kit's
+   instructions say, except where the law allows more in spite of this licence.
+4. **Use the Kit, your key or our servers outside the limits we set.**
 5. **Use our servers other than through the Kit**, with scripts or other programs, or use another person's key.
    Your key is for you alone: do not share or publish it.
 6. **Use the Kit to make a product that competes with it**: a kit, engine, tool or service for making games or ads.
@@ -86,3 +85,7 @@ before then stay yours, and sections 3 to 10 still apply.
 1. We may update this licence. A new version applies to Kit versions published with it; using such a version means
    you accept it.
 2. If one part of this licence cannot be enforced, the rest still applies.
+3. The laws of India apply to this licence, and the courts of India decide any dispute about it. If you are a consumer,
+   you keep the rights that the law of your own country gives you and that a licence cannot take away.
+4. Questions about this licence or the Kit: open an issue at https://github.com/shashankAce/mini-game-kit/issues.
+   Issues are public, so never write your key in one.
