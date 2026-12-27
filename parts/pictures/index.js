@@ -1,5 +1,5 @@
 import { DEBUG } from 'mini-game-engine';
-import { art } from '../../adshell/ui.js';
+import { ART_SCALE, art } from '../../adshell/ui.js';
 import { Pen } from '../pen.js';
 
 // The built-in pictures (library/pictures.png) come from the asset engine as files: startGame() gets the ones a game
@@ -43,13 +43,37 @@ export function picture(name, size, { sticker = false } = {}) {
     let result = made.get(key);
     if (!result) {
         const file = files.get(name);
-        if (file) result = fromFile(file, size);
+        if (file) {
+            if (DEBUG) sharpEnough(name, file, size);
+            result = fromFile(file, size);
+        }
         else if (own[name.split(':')[0]]) result = drawn(name, size);
         else result = missing(name, size);
         if (sticker) result = withEdge(result, Math.max(3, size * 0.035));
         made.set(key, result);
     }
     return result;
+}
+
+/** Pictures drawn larger than they came, to be asked for in one go. @type {Record<string, number>} */
+let small = {};
+
+/**
+ * While developing: a picture from the asset server has a fixed size (a canvas; plain files are an <img>). When the game draws
+ * it larger, the kit fetches a larger one for the next start (tools/pictures.mjs, `growPictures`).
+ * @param {string} name @param {any} file @param {number} size
+ */
+function sharpEnough(name, file, size) {
+    const need = Math.ceil(size * ART_SCALE);
+    if (!(file instanceof HTMLCanvasElement) || need <= Math.max(file.width, file.height)) return;
+    if (!Object.keys(small).length) {
+        setTimeout(() => {
+            const sizes = small;
+            small = {};
+            fetch('/__kit/picture-sizes', { method: 'POST', body: JSON.stringify({ page: location.pathname, sizes }) }).catch(() => {});
+        }, 300);
+    }
+    small[name] = Math.max(small[name] ?? 0, need);
 }
 
 /** A game's own drawing. @param {string} name @param {number} size */

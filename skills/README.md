@@ -11,6 +11,7 @@ Short instructions for your AI. Read the one that fits the request.
 | A 2.5D (`world-iso`) game where models draw over each other wrongly, pop out, or the ground has gaps | [isometric.md](isometric.md) |
 | A game that looks messy or is hard to read | [external/directing-game-visuals](external/directing-game-visuals/SKILL.md) |
 | Other pictures, colours, sounds, their own logo, or isometric/2.5D art | [art.md](art.md) and [other-skills.md](other-skills.md) |
+| A game that stopped working after an update, or that the build server says needs a newer kit | [api-changes.md](api-changes.md) |
 | A game that no game type covers | [code.md](code.md) |
 | 3D models, generated images, or general game advice | [other-skills.md](other-skills.md) |
 

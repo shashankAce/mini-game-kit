@@ -1,7 +1,7 @@
 import { Component, Easing, Input, Node, Tween } from 'mini-game-engine';
 import { TutorialHand } from './hand.js';
 import { tag } from './inspect.js';
-import { art, button, image, panelArt, text } from './ui.js';
+import { art, button, image, panelArt, tap, text } from './ui.js';
 
 /** @typedef {import('./Playable.js').Playable} Playable */
 
@@ -16,6 +16,8 @@ export class Overlay extends Component {
     /** @type {Playable} Set by `setup()`, before the first frame. */
     playable = /** @type {any} */ (null);
     time = 0;
+    /** The store button is shown in the next update. */
+    ctaDue = false;
     /** @type {Node | null} */
     card = null;
 
@@ -66,6 +68,8 @@ export class Overlay extends Component {
     update(dt) {
         this.time += dt;
         this.playable.tick(dt);
+        if (this.ctaDue && this.cta && !this.card) this.cta.active = true;
+        this.ctaDue = false;
         const pulse = 1 + 0.035 * Math.sin(this.time * 5);
         const main = this.cardButton ?? this.cta;
         if (main) main.scaleX = main.scaleY = pulse;
@@ -74,7 +78,8 @@ export class Overlay extends Component {
     firstTouch() {
         const hook = this.hook;
         if (hook) Tween.create(hook).to(0.3, { opacity: 0 }).call(() => { hook.active = false; }).start();
-        if (this.cta && !this.card) this.cta.active = true;
+        // Shown one frame later: shown now, this same touch would press it, and the first tap must never open the store.
+        this.ctaDue = true;
     }
 
     /** @param {{ title: string, text: string }} words @param {boolean} canRetry */
@@ -135,6 +140,8 @@ export class Overlay extends Component {
 /** @param {Node} parent @param {string} value @param {{ panelText: string, font: string }} theme @param {() => void} action */
 function linkButton(parent, value, theme, action) {
     const node = text(parent, value, { size: 34, color: theme.panelText, font: theme.font, width: 360, height: 70 });
-    node.on(Input.CLICK, action, node);
+    const { press, click } = tap(action);
+    node.on(Input.POINTER_DOWN, press, node);
+    node.on(Input.CLICK, click, node);
     return node;
 }

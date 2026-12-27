@@ -179,10 +179,11 @@ export async function startGame(settings, Game, { pictures, assets = [], engine 
     if (pictures) addPictures(pictures);
 
     const ownPictures = [...new Set(texts(game))].filter((t) => /^res\/.+\.(png|jpe?g|webp|svg|gif)$/i.test(t));
+    // A game that is not a KitGame (farm-3d is the engine's own Scene) may lack any of these three.
     const [named, models, sprites] = await Promise.all([
-        gamePictures([...new Set([...texts(game), ...Game.pictures(game, findLook(game.look)), 'question'])]),
-        engine?.enable3D ? gameModels([...new Set(Game.models(game) ?? texts(game))]) : [],
-        gameSprites([...new Set(Game.sprites(game))]),
+        gamePictures([...new Set([...texts(game), ...(Game.pictures?.(game, findLook(game.look)) ?? []), 'question'])]),
+        engine?.enable3D ? gameModels([...new Set(Game.models?.(game) ?? texts(game))]) : [],
+        gameSprites([...new Set(Game.sprites?.(game) ?? [])]),
     ]);
     const list = [
         { src: game.font || fredoka, type: 'font', fontName: 'GameFont', alias: 'game-font' },
@@ -211,7 +212,7 @@ export async function startGame(settings, Game, { pictures, assets = [], engine 
             // the assets panel of the preview: every picture the game can show
             if (DEBUG) {
                 const { look, scene, font, music, sounds, ...rest } = game; // names of other things, not pictures
-                inspectAssets([...new Set([...texts(rest), ...Game.pictures(game, findLook(game.look))])].filter(hasPicture), (name) => picture(name, 96).canvas);
+                inspectAssets([...new Set([...texts(rest), ...(Game.pictures?.(game, findLook(game.look)) ?? [])])].filter(hasPicture), (name) => picture(name, 96).canvas);
             }
             if (game.music) playable.music('music');
             return new Game(playable, game);

@@ -1,4 +1,5 @@
 // The pages `npm run art` takes pictures of: ?show=pictures, scenes, looks or own (with &game=projects/name).
+import { AssetCache } from 'mini-game-engine';
 import { LOOKS } from '../../parts/looks.js';
 import { addPictures, files, picture } from '../../parts/pictures/index.js';
 import { pictureFile } from '../../parts/pictures/names.js';
@@ -6,15 +7,14 @@ import { SCENES, paintScene } from '../../parts/scenes.js';
 
 const params = new URLSearchParams(location.search);
 
+const cache = new AssetCache();
+
 /** Gets pictures from the asset engine, as a game does when it starts. They go to build-art/. @param {string[]} names */
 async function fromEngine(names) {
     const answer = await (await fetch('/__kit/pictures', { method: 'POST', body: JSON.stringify({ page: '/build-art/sheet.html', names }) })).json();
     for (const problem of answer.problems) console.warn(`[kit] ${problem}`);
     await Promise.all(answer.made.map(async (/** @type {string} */ name) => {
-        const image = new Image();
-        image.src = `/build-art/${pictureFile(name)}`;
-        await image.decode();
-        files.set(name, image);
+        files.set(name, /** @type {HTMLImageElement} */ (await cache.loadImage(`/build-art/${pictureFile(name)}`))); // the engine opens locked ones too
     }));
 }
 

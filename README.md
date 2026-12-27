@@ -16,6 +16,8 @@ everything up, makes the game, shows it to you live in your browser, plays it to
 You need:
 
 - [Node.js](https://nodejs.org) 22 or newer, and [Git](https://git-scm.com)
+- [Google Chrome](https://www.google.com/chrome/) or Microsoft Edge: the kit plays your game in it to check it (Safari
+  cannot be used)
 - an AI coding tool: VS Code with Claude Code, Codex, Cursor or similar
 - the key you were given
 

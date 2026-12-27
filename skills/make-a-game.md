@@ -174,8 +174,9 @@ network. Those files are made on the build server, with the key in the kit's `.e
 Tell the user in plain words:
 
 - how to play it later: `npm run dev -- <name>` (the preview you left running already shows it)
-- which files to upload: `projects/<name>/build-*`, and that `npm run build -- <name>` makes them again after a change
-  (add `google`, `meta`, `applovin`, `unity` or `web` for only one)
+- which files to upload: `projects/<name>/build*`, and that `npm run build -- <name>` makes them again after a change
+  (add `google`, `meta`, `applovin`, `unity`, `chartboost`, `inmobi`, `moloco`, `liftoff`, `mintegral`, `tiktok`
+  (for Pangle too), `vungle` or `web` for only one; do not rename Mintegral's `build_mintegral.zip`)
 - what you checked, and that real networks and phones are not checked yet
 - what is still missing, such as store addresses
 

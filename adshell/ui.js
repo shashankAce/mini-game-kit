@@ -2,7 +2,7 @@ import { shape, tag } from './inspect.js';
 import { Button, Label, Node, Sprite } from 'mini-game-engine';
 
 /** Drawn at 2x so edges stay sharp on phone screens. */
-const ART_SCALE = 2;
+export const ART_SCALE = 2;
 
 /** @typedef {{ canvas: HTMLCanvasElement, width: number, height: number }} Art */
 
@@ -148,6 +148,22 @@ export function text(parent, value, style) {
 }
 
 /**
+ * The action, only for a tap that also began on the node. The engine calls a click where the finger lifts, so without this
+ * a finger already down when a button appears would press it, and open the store by accident.
+ * @param {() => void} action @returns {{ press: () => void, click: () => void }}
+ */
+export function tap(action) {
+    let down = false;
+    return {
+        press: () => { down = true; },
+        click: () => {
+            if (down) action();
+            down = false;
+        },
+    };
+}
+
+/**
  * @param {Node} parent @param {string} value @param {number} w @param {number} h
  * @param {{ button: string, buttonText: string, font: string }} theme @param {() => void} action
  */
@@ -155,7 +171,8 @@ export function button(parent, value, w, h, theme, action) {
     const node = image(parent, buttonArt(w, h, theme.button));
     const b = node.addComponent(Button);
     b.transition = Button.Transition.NONE; // the shell animates scale itself
-    b.onClick(action, node);
+    const { press, click } = tap(action);
+    b.onPress(press, node).onClick(click, node);
     text(node, value, { size: h * 0.42, color: theme.buttonText, font: theme.font, width: w * 0.86, height: h * 0.7, y: h * 0.04 });
     return node;
 }

@@ -159,6 +159,7 @@ export class Playable {
     retry() {
         this._retries++;
         this.events.dispatchEvent('retry');
+        this._tell('notifyRetry');
         this._run();
     }
 
@@ -304,7 +305,11 @@ export class Playable {
         this._words = { title: fill(endCard[result].title), text: fill(endCard[result].text) };
         this._cardIn = Math.max(endCard.delay, 0.001);
         this.events.dispatchEvent('end', { result, score });
+        this._tell('notifyEnd');
     }
+
+    /** Tells the ad network; an engine from before these calls does not have them. @param {'notifyEnd' | 'notifyRetry'} what */
+    _tell(what) { /** @type {any} */ (this._platform)[what]?.(); }
 }
 
 /**

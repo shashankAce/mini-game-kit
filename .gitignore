@@ -1,6 +1,7 @@
 node_modules/
 build/
 build-*
+build_*
 dist/
 *.log
 .DS_Store
