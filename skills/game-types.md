@@ -25,6 +25,7 @@ with explanations, is the `static settings` block at the top of the game's `src/
 | `forest-trail` | taps the ground to walk a fox through a 3D forest and pick up mushrooms | nature, outdoors, travel, adventure and exploring games | `terrain`, `hills`, `lakes`, `trails`, `scatter`, `things`, `player`, `collect`, `view` |
 | `runner` | slides a running crowd through gates that add or take away runners, then beats a giant | mobile games, sports, anything about "more is better" | `hero`, `start`, `speed`, `gates`, `boss`, `road`, `scenery`, `view` |
 | `serve-3d` | taps a waiting customer in a 3D diner: the cook makes the dish, the waiter carries it to the table | restaurants, cafes, food delivery, tycoon and idle games | `menu`, `customers`, `looks`, `goal`, `patience`, `waiter`, `chef`, `stations`, `pass`, `things` |
+| `side-scroller` | runs and jumps with a paper fox through a 3D forest of folded paper, seen from the side | mobile games, adventure, children, paper and craft products | `ground`, `hanging`, `thorns`, `beetles`, `springs`, `stars`, `loose`, `chase`, `plane`, `night`, `gates`, `goal`, `speed`, `buttons` |
 
 Colours, background, sounds, music and font work the same in all of them: see `art.md`.
 
@@ -253,6 +254,38 @@ packed into the file.
 Other rules (tips, more cooks, a queue at the door) are code in the project's `src/Serve3DGame.js`: `reach()` makes a
 person stand at a table top and play a hand move, `putDown()` leaves a dish there, `walk()` follows a smooth path round
 the furniture.
+
+## The side scroller (`side-scroller`)
+
+An origami fox runs from left to right through a forest of folded paper, jumps over gaps and thorns, lands on beetles,
+picks up stars and wins when it reaches its den. Everything is drawn by code: it needs no model files. A computer plays
+with the arrow keys or A and D, and Space; a mouse click also jumps.
+
+The level is lists of numbers in `game.json`. All of them are metres: the first number is always how far along the way,
+0 is where the fox starts.
+
+- `ground`: `[from, to, height]`. Where no ground is, there is a gap. `hanging`: the same for a platform on strings, then
+  how far it moves sideways and up, and how fast. `loose`: sheets that fall half a second after the fox steps on them.
+- `thorns`: `[x, height]`. `beetles`: `[x, height, how far they walk]`. `springs`: `[x, height]`, a big jump.
+  `height` here is the height of the ground they stand on.
+- `stars`: `[from, to, height, arc, how many]`: a row, or an arc over a jump.
+- `chase`: `[start, end of the ground, height]`: a paper ball rolls after the fox. `plane`: `[from, height, to, height, how
+  high it flies between]`: a ride over a wide gap. Leave a list empty (`[]`) for a level without it.
+- `night`: `[from, to]`: between these two places the sunset turns into a snowy night. `gates`: arches by the path.
+- `goal`: where the den is. It must stand on ground that goes on for about 25 metres behind it.
+- `buttons`: on touch screens the game shows left, right and jump. `"never"`: the fox runs by itself and a tap
+  jumps, which is simpler for an ad. `hookButtons` is the start text when there are buttons.
+
+How to make a level:
+
+1. **Seconds = `goal` / `speed`.** The sample is long, 50 seconds. For a short ad set `goal` to 134: 22 seconds, by day only.
+2. **A jump** is about 4.5 metres long and 2.5 high at `speed` 6.2. Keep gaps under 3.5 metres and steps up under 1.6.
+   Another `speed` makes jumps longer or shorter, so all gaps change with it.
+3. **Leave 6 metres between two dangers**, or the jump over the first one lands in the second.
+4. **One new thing at a time**, and a quiet stretch with stars after each hard part.
+5. Run `npm run check`: it plays the level by tapping, and loses hearts where the level is unfair.
+
+Another hero is code in the project's `src/fox.js`; `src/paper.js` folds the shapes (`Folds`).
 
 ## 2.5D places (`world-iso`)
 

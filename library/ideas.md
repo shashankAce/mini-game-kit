@@ -83,6 +83,7 @@ All pictures, colours and texts can be changed to yours. An idea is only a start
 | <img src="ideas/medieval-3d.webp" width="130"> | **Medieval 3D**<br>A 3D castle town to build a game in. As it comes: collect the coins. | `medieval-3d` |
 | <img src="ideas/medieval-iso.webp" width="130"> | **Medieval 2.5D**<br>An isometric castle town to build a game in. As it comes: collect the coins. | `medieval-iso` |
 | <img src="ideas/crowd-rush.webp" width="130"> | **Crowd Rush**<br>Slide a running crowd through the better gates (+5, x2) and beat the giant at the end of the road. | `crowd-rush` |
+| <img src="ideas/paper-fox.webp" width="130"> | **Paper Fox**<br>Run and jump with an origami fox through a paper forest, away from a rolling paper ball, home to its den.<br>*Also suits: Children and learning, Outdoors* | `paper-fox` |
 
 ## Children and learning
 

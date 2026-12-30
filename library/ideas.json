@@ -665,6 +665,14 @@
       "brands": ["Restaurants", "Food delivery", "Mobile games"],
       "what": "Run a 3D diner: the cook makes the dish, the waiter carries it to the guest before they leave.",
       "settings": {}
+    },
+    {
+      "id": "paper-fox",
+      "type": "side-scroller",
+      "name": "Paper Fox",
+      "brands": ["Mobile games", "Children and learning", "Outdoors"],
+      "what": "Run and jump with an origami fox through a paper forest, away from a rolling paper ball, home to its den.",
+      "settings": {}
     }
   ]
 }

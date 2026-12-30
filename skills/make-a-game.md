@@ -30,7 +30,7 @@ without them if not. Later requests do not wait for files: see "Be quick with sm
 npm run new -- <name> <idea or game type>
 ```
 
-For a real 3D game, the type is `pop-3d`, `world-3d` when it happens in a place (a restaurant, a street, a forest, a town), `serve-3d` for a restaurant with a cook and a waiter that move, or `farm-3d` for a farm, idle or tycoon game. Other 3D rules need code in the project; `game.json` alone cannot turn a 2D
+For a real 3D game, the type is `pop-3d`, `world-3d` when it happens in a place (a restaurant, a street, a forest, a town), `serve-3d` for a restaurant with a cook and a waiter that move, `farm-3d` for a farm, idle or tycoon game, or `side-scroller` for a run-and-jump game seen from the side. Other 3D rules need code in the project; `game.json` alone cannot turn a 2D
 type into a 3D game.
 
 **Then start the live preview yourself, right away, and leave it running**, in the background if your tool can, so the
