@@ -16,9 +16,10 @@ import { startGame } from './start.js';
  * Starts a 3D game: as `startGame()`, with the engine's 3D on. Every text in the settings that names one of the asset
  * engine's models ("mug", "apple-red-1", "prop-coin:gold") is made and loaded, as pictures are.
  * @param {Record<string, any>} settings The contents of `game.json`. @param {typeof Kit3DGame} Game
+ * @param {Parameters<typeof startGame>[2]} [extra] As in `startGame()`.
  */
-export function start3DGame(settings, Game) {
-    return startGame(settings, Game, { engine: { enable3D: true, sceneSystem3D: ThreeSceneSystem } });
+export function start3DGame(settings, Game, extra = {}) {
+    return startGame(settings, Game, { ...extra, engine: { enable3D: true, sceneSystem3D: ThreeSceneSystem, ...extra.engine } });
 }
 
 /**

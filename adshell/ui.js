@@ -32,7 +32,7 @@ export function roundedPath(c, x, y, w, h, radius) {
 }
 
 /** @param {number} w @param {number} h @param {string} color @returns {Art} */
-function buttonArt(w, h, color) {
+export function buttonArt(w, h, color) {
     const lip = h * 0.09;
     return art(w, h, (c) => {
         roundedPath(c, 0, lip, w, h - lip, h * 0.3);
@@ -165,10 +165,10 @@ export function tap(action) {
 
 /**
  * @param {Node} parent @param {string} value @param {number} w @param {number} h
- * @param {{ button: string, buttonText: string, font: string }} theme @param {() => void} action
+ * @param {{ button: string, buttonText: string, font: string }} theme @param {() => void} action @param {Art} [picture]
  */
-export function button(parent, value, w, h, theme, action) {
-    const node = image(parent, buttonArt(w, h, theme.button));
+export function button(parent, value, w, h, theme, action, picture = buttonArt(w, h, theme.button)) {
+    const node = image(parent, picture);
     const b = node.addComponent(Button);
     b.transition = Button.Transition.NONE; // the shell animates scale itself
     const { press, click } = tap(action);

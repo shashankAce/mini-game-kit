@@ -667,6 +667,14 @@
       "settings": {}
     },
     {
+      "id": "track-dash",
+      "type": "lane-runner",
+      "name": "Track Dash",
+      "brands": ["Mobile games", "Sports", "Delivery"],
+      "what": "Run down three railway tracks: swipe round the trains, jump, roll, run over the roofs and grab the coins.",
+      "settings": {}
+    },
+    {
       "id": "paper-fox",
       "type": "side-scroller",
       "name": "Paper Fox",

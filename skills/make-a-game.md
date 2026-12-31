@@ -4,6 +4,9 @@ Follow these steps in order. Most games need no code: only `game.json` changes.
 
 ## 1. Find out what to make
 
+**An ad, or a game people come back to?** If it is not clear, ask that first. A game with a menu, levels and saving is a
+mini game: read [mini-games.md](mini-games.md) as well, and add `--mini` in step 2.
+
 First, distinguish what the user means by "3D":
 
 - **A 3D game/playable:** real 3D models and a 3D camera. The game type `pop-3d` is one, ready to play on settings
@@ -27,10 +30,11 @@ without them if not. Later requests do not wait for files: see "Be quick with sm
 ## 2. Make it
 
 ```
-npm run new -- <name> <idea or game type>
+npm run new -- <name> <idea or game type>          # a playable ad
+npm run new -- <name> <idea or game type> --mini   # a mini game: menu, levels, saving, pause
 ```
 
-For a real 3D game, the type is `pop-3d`, `world-3d` when it happens in a place (a restaurant, a street, a forest, a town), `serve-3d` for a restaurant with a cook and a waiter that move, `farm-3d` for a farm, idle or tycoon game, or `side-scroller` for a run-and-jump game seen from the side. Other 3D rules need code in the project; `game.json` alone cannot turn a 2D
+For a real 3D game, the type is `pop-3d`, `world-3d` when it happens in a place (a restaurant, a street, a forest, a town), `serve-3d` for a restaurant with a cook and a waiter that move, `farm-3d` for a farm, idle or tycoon game, `side-scroller` for a run-and-jump game seen from the side, or `lane-runner` for an endless runner on three lanes seen from behind. Other 3D rules need code in the project; `game.json` alone cannot turn a 2D
 type into a 3D game.
 
 **Then start the live preview yourself, right away, and leave it running**, in the background if your tool can, so the
@@ -163,8 +167,9 @@ network. Those files are made on the build server, with the key in the kit's `.e
 **With a free key** the check does not make the files, because a free key builds only a few different games; it says how many
 are left. When the user is happy with the game, tell them how many are left and ask before you run
 `npm run build -- <name>`. It uses one the first time; building the same game again is free, so fix and build it as needed
-(keep its folder name: a new name is a new game). After it, say how many are left. When none are left, making and
-previewing games still works: tell the user how to ask for full access, as the message says.
+(keep its folder name: a new name is a new game). After it, pass on the message the build prints: how many are left, and how
+to get full access. When none are left, making and previewing games still works: tell the user how to ask for full access, as
+the message says.
 
 1. Fix every problem it lists and run it again. Change `game.json` first; change code only if the message names a code file.
 2. **Open `projects/<name>/check/all.png` and look at it.** Is any text cut off or too small? Do the pieces stand out from

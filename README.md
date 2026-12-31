@@ -2,10 +2,13 @@
 
 Make playable ads, mini games and web games with your own AI.
 
+- **Playable ads:** one short round with a store button, ready for 11 ad networks.
+- **Mini games:** a start menu, levels with stars, endless play, saved progress and pause, for your website.
+
 You clone this repo, open it in your AI coding tool (VS Code with Claude Code, Codex, Cursor and similar) and describe the
 game you want. Everything runs on your own computer, with your own AI subscription. It works the same on Windows and Mac.
 
-> **Early access.** Making and previewing games is free. You can also build 3 games into files to upload, free.
+> **Early access.** The kit is free to start with, and you do not need to ask for anything.
 > Setup gets your computer a free key by itself. With it, setup downloads Mini Game Engine, pictures and 3D models come
 > from our asset server, and the files you upload to ad networks are made on our build server.
 
@@ -21,8 +24,6 @@ You need:
   cannot be used)
 - an AI coding tool: VS Code with Claude Code, Codex, Cursor or similar
 
-You do not need to ask for a key.
-
 Then:
 
 1. **Clone this repo** (the green **Code** button above) and **open its folder** in your AI coding tool.
@@ -37,23 +38,18 @@ Then:
 
    > Make me coffee-rush for my bakery. Our colour is orange and the button should say "Order now".
 
+   > Make me a fruit matching game for my website, with levels and saving.
+
    Not sure what to make? Ask: *"Show me three game ideas."* All ideas are in [library/ideas.md](library/ideas.md).
 
 ### What is free
 
-| | Free key | Full access |
-|---|---|---|
-| Making games, live preview, automatic check | Yes | Yes |
-| Different games built into files to upload | 3 | Any number |
-| New pictures and models a month | 120 | 400 |
-| New game types a month | 4 | 8 |
+Making, previewing and checking games is free. The free key also builds your first 3 games into files to upload, and you
+can build each of them again (up to 30 times) while you finish it. Each build tells you how many are left and how to get
+full access. Your key and your games stay the same then.
 
-- Building the same game again after a change does not use up another one. Your AI tells you how many are left, and so does
-  `npm run doctor`.
-- **Need more?** Ask us for full access, or for a new start of the free count. Send your key's name, which `npm run doctor`
-  shows (like `free-1a2b3c`), never the key. Your key and your games stay the same.
-- To give one free key to each computer, setup sends our server a code made from your computer's id (a hash). It does not
-  hold your name, your files or the id itself.
+To give one free key to each computer, setup sends our server a code made from your computer's id (a hash). It does not
+hold your name, your files or the id itself.
 
 ### If you were given a key
 
@@ -69,6 +65,7 @@ Everything your AI runs, you can run too:
 npm run setup                         # installs everything, then checks (run it after an update too)
 npm run doctor                        # checks only: says what is missing and how to fix it
 npm run new -- my-game coffee-rush    # a new game in projects/my-game, from an idea or a game type
+npm run new -- my-game fruit-match --mini   # the same as a mini game: a menu, levels, saving, pause
 npm run dev -- my-game                # play it in a browser
 npm run check -- my-game              # plays it by itself, saves pictures of every screen (full access: makes the upload files too)
 npm run build -- my-game google       # only makes the file to upload: google, meta, applovin, unity, web or all

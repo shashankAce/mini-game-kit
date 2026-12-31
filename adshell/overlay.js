@@ -1,7 +1,7 @@
 import { Component, Easing, Input, Label, Node, Tween } from 'mini-game-engine';
 import { TutorialHand } from './hand.js';
 import { tag } from './inspect.js';
-import { art, button, image, panelArt, tap, text } from './ui.js';
+import { art, button, buttonArt, handArt, image, panelArt, tap, text } from './ui.js';
 
 /** @typedef {import('./Playable.js').Playable} Playable */
 
@@ -9,7 +9,10 @@ import { art, button, image, panelArt, tap, text } from './ui.js';
 const TOP_MARGIN = { portrait: 130, landscape: 90 };
 const BOTTOM_MARGIN = 84;
 
-/** Everything the shell draws over the game. One per run; a retry makes a new one. */
+/**
+ * Everything the shell draws over the game. One per run; a retry makes a new one. A game changes it by extending it in its
+ * own folder and giving that class to `startGame()`: skills/custom-screens.md. Its methods without `_` stay as they are.
+ */
 export class Overlay extends Component {
     static type = 'PlayableOverlay';
 
@@ -20,6 +23,25 @@ export class Overlay extends Component {
     ctaDue = false;
     /** @type {Node | null} */
     card = null;
+
+    // ---- How things look: a game's own overlay replaces these ----
+
+    /** The picture of a button, without its words. @param {number} width @param {number} height @param {string} color @returns {import('./ui.js').Art} */
+    drawButton(width, height, color) { return buttonArt(width, height, color); }
+    /** The picture behind the end card and the menus. @param {number} width @param {number} height @returns {import('./ui.js').Art} */
+    drawPanel(width, height) { return panelArt(width, height, this.playable.config.theme.panel); }
+    /** The hand that shows the first move, pointing up. Its fingertip is at 37% from the left and 7% from the top. @returns {import('./ui.js').Art} */
+    drawHand() { return handArt(); }
+
+    /**
+     * A button that looks like the others. @param {Node} parent @param {string} label @param {number} width @param {number} height
+     * @param {{ button: string, buttonText: string, font: string }} colors @param {() => void} action
+     */
+    makeButton(parent, label, width, height, colors, action) {
+        return button(parent, label, width, height, colors, action, this.drawButton(width, height, colors.button));
+    }
+
+    // ---- What is on the screen ----
 
     /** @param {Playable} playable */
     setup(playable) {
@@ -37,11 +59,11 @@ export class Overlay extends Component {
             this.hookLabel.dynamic = true;
         }
         if (playable.showsCta && cta.duringPlay) {
-            this.cta = button(node, cta.text, 280, 92, theme, () => playable.cta());
+            this.cta = this.makeButton(node, cta.text, 280, 92, theme, () => playable.cta());
             this.cta.active = playable.touched;
             tag(this.cta, { kind: 'button', value: 'store button', label: 'Store button', paths: ['cta.text', 'cta.position', 'store'] });
         }
-        this.hand = new TutorialHand(node, hand.size);
+        this.hand = new TutorialHand(node, hand.size, this.drawHand());
         this.layout();
         return this;
     }
@@ -96,7 +118,7 @@ export class Overlay extends Component {
         if (this.cta) this.cta.active = false;
         if (this.hook) this.hook.active = false;
 
-        this.shade = image(node, art(4, 4, (c) => { c.fillStyle = '#0a0d1a'; c.fillRect(0, 0, 4, 4); }));
+        this.shade = image(node, art(4, 4, (c) => { c.fillStyle = theme.shade; c.fillRect(0, 0, 4, 4); }));
         this.shade.opacity = 0;
         // Listening is what makes it catch touches, so none reach the game under the card.
         for (const type of [Input.CLICK, Input.POINTER_DOWN, Input.DRAG_START]) this.shade.on(type, () => {}, this);
@@ -114,11 +136,11 @@ export class Overlay extends Component {
         const main = playable.showsCta
             ? { label: cta.text, action: () => playable.cta() }
             : { label: endCard.retryText, action: () => playable.retry() };
-        rows.push({ height: 150, make: (p) => (this.cardButton = button(p, main.label, 400, 124, theme, main.action)) });
+        rows.push({ height: 150, make: (p) => (this.cardButton = this.makeButton(p, main.label, 400, 124, theme, main.action)) });
         if (canRetry && playable.showsCta) rows.push({ height: 76, make: (p) => linkButton(p, endCard.retryText, theme, () => playable.retry()) });
 
         const height = rows.reduce((n, r) => n + r.height, 0) + 70;
-        const card = image(node, panelArt(width, height, theme.panel));
+        const card = image(node, this.drawPanel(width, height));
         this.card = card;
         let y = height / 2 - 35;
         for (const row of rows) {

@@ -24,8 +24,13 @@ export class Hud {
         this.node.active = false;
         /** @type {Map<string, { node: Node, label: Label, icon: Node | null, picture: string }>} */
         this.pills = new Map();
-        this.back = art(WIDTH, HEIGHT, (c) => {
-            roundedPath(c, 1, 1, WIDTH - 2, HEIGHT - 2, HEIGHT / 2);
+        this.back = this.drawBack(WIDTH, HEIGHT);
+    }
+
+    /** The picture behind a counter. @param {number} width @param {number} height @returns {import('../adshell/ui.js').Art} */
+    drawBack(width, height) {
+        return art(width, height, (c) => {
+            roundedPath(c, 1, 1, width - 2, height - 2, height / 2);
             c.fillStyle = 'rgba(255,255,255,0.94)';
             c.fill();
         });

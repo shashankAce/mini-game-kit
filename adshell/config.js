@@ -53,6 +53,15 @@ export const DEFAULTS = {
         panelText: '#4a5578',
         hookText: '#ffffff',
         hookOutline: '#1d2b53',
+        /** Behind the end card and a mini game's menus, which are half see-through over the game. */
+        shade: '#0a0d1a',
+        /** A mini game's smaller buttons (Levels, Menu). Without `smallButtonText` their words have the colour of `panelText`. */
+        smallButton: '#e4e8f2',
+        smallButtonText: '',
+        /** A mini game's levels that are not open yet, and the stars. */
+        lockedButton: '#c3c9d8',
+        lockedText: '#8b93a8',
+        star: '#ffb92e',
     },
     /** The game's own settings. The shell does not read them. */
     game: {},

@@ -7,6 +7,7 @@ import { findLook, shellSettings } from './looks.js';
 import { addPictures, files, hasPicture, picture } from './pictures/index.js';
 import { PICTURES, pictureFile } from './pictures/names.js';
 import { MODELS, SPRITES, modelFile, spriteFile } from './models/names.js';
+import { MiniGame, over } from './mini/MiniGame.js';
 import { SOUNDS, soundFile } from './sounds.js';
 
 /** @typedef {Record<string, any>} Settings */
@@ -165,25 +166,31 @@ async function withChoice(settings) {
  * Starts a game made from the kit's parts.
  * @param {Settings} settings The contents of `game.json`.
  * @param {typeof KitGame} Game
- * @param {{ pictures?: import('./pictures/index.js').Pictures, assets?: any[], engine?: Settings }} [extra]
+ * @param {{ pictures?: import('./pictures/index.js').Pictures, assets?: any[], engine?: Settings,
+ *   Overlay?: typeof import('../adshell/overlay.js').Overlay, Shell?: typeof import('../adshell/Playable.js').Playable }} [extra]
  *   `pictures`: the game's own drawings. `assets` and `engine`: as in `startPlayable()`.
+ *   `Overlay`: the game's own menus, end card, buttons and hand; `Shell`: its own rules for them (skills/custom-screens.md).
  */
-export async function startGame(settings, Game, { pictures, assets = [], engine } = {}) {
+export async function startGame(settings, Game, { pictures, assets = [], engine, Overlay, Shell = settings.mini ? MiniGame : undefined } = {}) {
     const known = { ...COMMON, ...Game.settings };
     if (DEBUG) {
         settings = await withChoice(await withIdea(settings));
         reportMistakes(known, settings.game ?? {});
+        for (const { game: change = {} } of settings.mini?.levels ?? []) reportMistakes(known, over({ ...known, ...settings.game }, change));
     }
     const game = { ...known, ...settings.game };
     if (DEBUG) inspectSettings(settings); // edit mode of the preview: which setting made what is clicked
     if (pictures) addPictures(pictures);
 
-    const ownPictures = [...new Set(texts(game))].filter((t) => /^res\/.+\.(png|jpe?g|webp|svg|gif)$/i.test(t));
+    // A mini game's levels can bring pictures and models of their own.
+    const games = [game, ...(settings.mini?.levels ?? []).map((/** @type {Settings} */ l) => over(game, l.game ?? {}))];
+    const every = (/** @type {(g: Settings) => string[]} */ list) => [...new Set(games.flatMap(list))];
+    const ownPictures = every(texts).filter((t) => /^res\/.+\.(png|jpe?g|webp|svg|gif)$/i.test(t));
     // A game that is not a KitGame (farm-3d is the engine's own Scene) may lack any of these three.
     const [named, models, sprites] = await Promise.all([
-        gamePictures([...new Set([...texts(game), ...(Game.pictures?.(game, findLook(game.look)) ?? []), 'question'])]),
-        engine?.enable3D ? gameModels([...new Set(Game.models?.(game) ?? texts(game))]) : [],
-        gameSprites([...new Set(Game.sprites?.(game) ?? [])]),
+        gamePictures([...new Set([...every((g) => [...texts(g), ...(Game.pictures?.(g, findLook(g.look)) ?? [])]), 'question'])]),
+        engine?.enable3D ? gameModels(every((g) => Game.models?.(g) ?? texts(g))) : [],
+        gameSprites(every((g) => Game.sprites?.(g) ?? [])),
     ]);
     const list = [
         { src: game.font || fredoka, type: 'font', fontName: 'GameFont', alias: 'game-font' },
@@ -198,6 +205,8 @@ export async function startGame(settings, Game, { pictures, assets = [], engine 
     const shell = { sideColumns: !Game.wide, ...shellSettings(findLook(game.look), "GameFont, 'Trebuchet MS', 'Segoe UI', Arial, sans-serif") };
     return startPlayable(merged(shell, { ...settings, game }), {
         assets: list,
+        Shell,
+        Overlay,
         engine,
         createScene: (playable) => {
             shareTextures(models);
@@ -215,7 +224,7 @@ export async function startGame(settings, Game, { pictures, assets = [], engine 
                 inspectAssets([...new Set([...texts(rest), ...(Game.pictures?.(game, findLook(game.look)) ?? [])])].filter(hasPicture), (name) => picture(name, 96).canvas);
             }
             if (game.music) playable.music('music');
-            return new Game(playable, game);
+            return new Game(playable, playable.settingsFor(game));
         },
     });
 }

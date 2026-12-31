@@ -21,6 +21,8 @@ const asset = (alias) => /** @type {AssetCache} */ (assetCache).getAsset(alias);
  * handled here. Make one with `startPlayable()`.
  */
 export class Playable {
+    /** What draws over the game. A mini game has its own (parts/mini/). */
+    _Overlay = Overlay;
     /** True once the result is decided. Games must ignore input from then on. */
     ended = false;
     /** Seconds of play, counted from this run's first touch. */
@@ -163,7 +165,16 @@ export class Playable {
         this._run();
     }
 
+    /** The game's own settings (`"game"` in game.json) for this run. A mini game's level changes some. @param {Record<string, any>} game */
+    settingsFor(game) { return game; }
+
     // ---- Running ----
+
+    /** Before anything loads: a mini game reads what it saved. */
+    async _prepare() {}
+    /** Whether the player turned the sound off. */
+    _silent() { return false; }
+    _showsHand() { return true; }
 
     async start() {
         const { _platform: platform, _options: options } = this;
@@ -188,6 +199,7 @@ export class Playable {
         window.addEventListener('pointerdown', () => this._touch(), true);
         this._sync();
         this._fit();
+        await this._prepare();
 
         const cache = /** @type {AssetCache} */ (assetCache);
         const all = options.assets ?? [];
@@ -212,7 +224,7 @@ export class Playable {
         engine.runScene(scene);
         const node = new Node();
         scene.addChild(node, OVERLAY_Z);
-        this._overlay = node.addComponent(Overlay).setup(this);
+        this._overlay = node.addComponent(this._options.Overlay ?? this._Overlay).setup(this);
         if (this._music) this._startMusic();
     }
 
@@ -236,7 +248,7 @@ export class Playable {
     _sync() {
         const engine = /** @type {GameEngine} */ (this._engine);
         const hidden = this._pageHidden || !this._hostVisible;
-        AudioEngine.setMuted(hidden || !this.touched || !this._platform.isAudioEnabled());
+        AudioEngine.setMuted(hidden || !this.touched || this._silent() || !this._platform.isAudioEnabled());
         if (hidden) engine.pause();
         else engine.resume();
     }
@@ -283,7 +295,7 @@ export class Playable {
         const { limits, hand } = this.config;
         this._idle += dt;
         if (this._playing) this.playTime += dt;
-        if (this._guide && (!this._playing || (hand.idleSeconds && this._idle >= hand.idleSeconds))) {
+        if (this._guide && this._showsHand() && (!this._playing || (hand.idleSeconds && this._idle >= hand.idleSeconds))) {
             this._overlay?.hand?.show(this._guide, this.view.centre, dt);
         }
         if (limits.seconds && this.playTime >= limits.seconds) this._end('time');
@@ -316,12 +328,14 @@ export class Playable {
  * @typedef {Object} StartOptions
  * @property {(playable: Playable) => Scene} createScene Makes the game. Called again for every retry, so keep all state in the scene.
  * @property {any[]} [assets] List for `assetCache.preloadAssets()`.
+ * @property {typeof Playable} [Shell] What runs the game, when not the ad shell.
+ * @property {typeof Overlay} [Overlay] The game's own class for what is drawn over it: skills/custom-screens.md.
  * @property {Record<string, any>} [engine] Extra `GameEngine` settings, such as 3D and physics.
  */
 
 /** @param {Record<string, any>} settings The contents of `game.json`. @param {StartOptions} options */
 export async function startPlayable(settings, options) {
-    const playable = new Playable(settings, options);
+    const playable = new (options.Shell ?? Playable)(settings, options);
     if (DEBUG) /** @type {any} */ (window).playable = playable;
     await playable.start();
     return playable;

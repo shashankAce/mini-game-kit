@@ -24,10 +24,14 @@ with explanations, is the `static settings` block at the top of the game's `src/
 | `farm-3d` | walks a farm: picks carrots, makes juice, sells it and opens juice stands | farming, idle and tycoon games, food and drink | `stalls`, `prices`, `startCash`, `juicePrice`, `speed`, `models` |
 | `forest-trail` | taps the ground to walk a fox through a 3D forest and pick up mushrooms | nature, outdoors, travel, adventure and exploring games | `terrain`, `hills`, `lakes`, `trails`, `scatter`, `things`, `player`, `collect`, `view` |
 | `runner` | slides a running crowd through gates that add or take away runners, then beats a giant | mobile games, sports, anything about "more is better" | `hero`, `start`, `speed`, `gates`, `boss`, `road`, `scenery`, `view` |
+| `lane-runner` | runs on three railway tracks through a town, seen from behind: swipe to change track, jump and roll, run over train roofs, collect coins | mobile games, sports, shoes, delivery, anything fast | `hero`, `length`, `speed`, `course`, `obstacles`, `every`, `seed`, `trains`, `city`, `view` |
 | `serve-3d` | taps a waiting customer in a 3D diner: the cook makes the dish, the waiter carries it to the table | restaurants, cafes, food delivery, tycoon and idle games | `menu`, `customers`, `looks`, `goal`, `patience`, `waiter`, `chef`, `stations`, `pass`, `things` |
 | `side-scroller` | runs and jumps with a paper fox through a 3D forest of folded paper, seen from the side | mobile games, adventure, children, paper and craft products | `ground`, `hanging`, `thorns`, `beetles`, `springs`, `stars`, `loose`, `chase`, `plane`, `night`, `gates`, `goal`, `speed`, `buttons` |
 
 Colours, background, sounds, music and font work the same in all of them: see `art.md`.
+
+Every type is also a mini game with levels: `npm run new -- <name> <type> --mini` (`mini-games.md`). `lane-runner` has no
+levels: as a mini game it is endless only.
 
 ## Difficulty
 
@@ -226,6 +230,56 @@ How to make a level:
 Other rules (things to dodge, coins, a finish line instead of a giant) are code in the project's `src/RunnerGame.js`:
 `applyGate(op, n)` works out a gate, `this.stand(model, x, z, turn, size)` puts a model by the road, `this.travelled` is
 how far the crowd is, `this.count` how many run.
+
+## The lane runner (`lane-runner`)
+
+An endless-runner kind of game: a person runs by itself down three railway tracks. Swipe left or right to change track, up to
+jump, down to roll; on a computer the arrow keys (or W A S D and Space). A hit takes a heart (`limits.tries`), and the runner
+goes on. An ad has a finish (`length`). The mini game has no levels: Play starts a run that goes on until the first hit, its
+score is the metres, and the best one is kept. Everything is in `game.json`:
+
+- `length`: metres to the finish. `speed`: metres a second at the start, `faster`: how much more after each 100 metres, `top`:
+  the most. The mini game has its own in `"endless"`: it starts at 13.5 and never goes over 27.
+- `obstacles`: what the way is made of: `train` (go round it), `moving` (a train that comes), `ramp` (up to the roofs, with
+  coins), `low` (jump), `high` (roll), and what one picks up: one that pulls the coins to the
+  runner (its name is with `obstacles` in `src/LaneRunnerGame.js`, its seconds are the setting of the same name), `board`
+  (a surfboard for `board` seconds, which also takes one hit) and `fly` (a jet pack for `fly` metres). Leave one out and it
+  never comes.
+- `every`: seconds of free running before each obstacle: 1.9 is easy, 1.25 is hard. `seed`: another number, another way.
+- `harder`: after how many metres the way is hardest: until then more and more trains and bars come in patterns, with less
+  time between them, and there is always a way through. The mini game has 1000 (`"endless": { "harder": 1000 }`; a larger
+  number is easier). 0, as in an ad, keeps it as it is. Most of the time
+  the coins run right up to a train, so the player has to look.
+- `steps`: how likely each part of a pattern is, 1 = as usual, 2 = twice as often, 0 = never: `side` (two tracks closed, the
+  open one is the next), `across` (the open one is on the other side), `bar` (the next one, with a bar to jump or roll under),
+  `ramp` (the same, then up a ramp, and behind its roof the track is closed: change in the air or swipe down), `bars` (bars in a
+  row), `wave` (full tracks, one jumps from train to train).
+- `course`: the first rows, written by hand, such as the first moves of an ad: `{ "at": 48, "lanes": ["", "train", "coins"],
+  "long": 22 }`. `at` in metres, `lanes` from left to right, `long` in metres for trains, ramps and coins. After the last one
+  the way goes on by itself.
+- `places`: the places on the way, in turn, each with its metres: `town`, `cutting` (deep, between painted walls), `tunnel`,
+  `yard` (containers) and `park`: `[["town", 260], ["tunnel", 90]]`. `city`: the models that stand in them. `hours`: the light,
+  `night`, `day` and `sunset`; it changes in every tunnel, and with one of them it stays.
+- `hero`: the runner. `"model": "street-girl"` is the file `res/street-girl.glb`. A real-size person of the kit works too, with
+  the moves idle, run, jump, roll, die and dance (and surf, surf-low and fly for the board and the jet pack), and its colours in `look` (see "Characters that move"). `height`: metres.
+- `trains`, `tints` (the houses) and `track`: colours. `spray`: `false` takes the spray paint away.
+- `view`: the camera: `tilt`, how much it looks down, `across`, metres across the screen at the runner, `low`, how low the
+  runner stands on it. `finish`: colour, contrast and glow of the whole picture; `false` for none, which is faster.
+- `endless`: what is different in the mini game: any of the settings here. It goes inside `"game"`, not in `"mini"`:
+  `"game": { "endless": { "speed": 11.5 } }`.
+
+How to make the way of an ad:
+
+1. **A made way can always be won**: one track is free, with time to get there. In a `course` that is up to you: never close all
+   three tracks with trains, and leave at least `speed` x 2 metres between two rows. After a `moving` train leave more.
+2. **One new thing at a time**: trains first, then bars to jump, then to roll, then ramps, then trains that come.
+3. **An ad**: `length` 460 at `speed` 19 takes about 23 seconds.
+4. **Meta takes 2 MB at most**, and this ad is about 1.7 MB. Only the models of the places the way comes to are packed: a park or
+   a yard before the finish adds about 0.1 MB. Another runner can bring it over the limit: `npm run check` says so.
+
+Other rules are code in the project's `src/LaneRunnerGame.js`: `course.item(kind, lane, at, long)` puts something on the way,
+`this.at` is how far the runner is, `src/things.js` draws the signs, the hills and what one picks up, and the
+trains, bars, masts and the jet pack are in `res/railway.glb`.
 
 ## The diner (`serve-3d`)
 

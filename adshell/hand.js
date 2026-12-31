@@ -24,8 +24,8 @@ const clamp01 = (t) => Math.max(0, Math.min(1, t));
 
 /** The hand that shows the first move. */
 export class TutorialHand {
-    /** @param {Node} parent @param {number} size */
-    constructor(parent, size) {
+    /** @param {Node} parent @param {number} size @param {import('./ui.js').Art} [picture] Its fingertip at `HAND_TIP`. */
+    constructor(parent, size, picture = handArt()) {
         this._ring = image(parent, art(120, 120, (c) => {
             c.lineWidth = 8;
             c.strokeStyle = '#ffffff';
@@ -33,7 +33,7 @@ export class TutorialHand {
             c.arc(60, 60, 52, 0, Math.PI * 2);
             c.stroke();
         }));
-        this._hand = image(parent, handArt());
+        this._hand = image(parent, picture);
         tag(this._hand, { kind: 'hand', value: 'tutorial hand', label: 'Tutorial hand', paths: ['hand'] });
         // Turn and shrink around the fingertip, which is the point the hand is about.
         this._hand.anchorX = HAND_TIP.x;

@@ -16,9 +16,9 @@ results in terms of their game, not the code.
    - **The key:** when the user gives you a key, save it before the setup as the one line `ASSET_KEY=<their key>` in a
      file named `.env` in the kit's folder (Git ignores it). With no key, setup gets a free one by itself. Never put a
      key in any other file, a commit or a message.
-   - **With a free key,** tell the user once, after the setup: making and previewing games is free, and 3 different games
-     can be built into files to upload (building the same game again is free). `npm run doctor` and every build say how
-     many are left: tell the user before you build a new game, and again after it.
+   - **With a free key,** making and previewing games is free, and a few different games can be built into files to
+     upload. Tell the user about this just before the first build, not at setup: `skills/make-a-game.md` says how. If
+     they ask earlier, tell them plainly.
    - **No free key, no games left, or the key is not accepted:** tell the user what the message says. Do not try to get
      another free key.
    - **A server cannot be reached:** tell the user, and try again later; nothing in the kit needs changing. The file
@@ -52,8 +52,14 @@ does not know what to make gets three ideas from `library/ideas.md`.
   more for input, particles, physics and layout. When it has no feature for it, build it from engine parts (nodes,
   components, `Tween`, `Widget`) rather than by hand, such as a sine in an update loop or positions computed from the
   screen size. A game's own code is in `projects/<name>/src/`.
+- **An ad or a mini game?** An ad is one short round. A game people come back to (a menu, levels, saving) is a mini game:
+  `npm run new -- <name> <type> --mini` and `skills/mini-games.md`. Its menus, levels, pause and saving are the kit's
+  (`"mini"` in `game.json`), so never build those from nothing in a game.
 - **Every playable ad uses the shell.** It owns the hand, limits, end card, store button,
-  sound and screen fit, so never build those in a game.
+  sound and screen fit, so never build those from nothing in a game.
+- **The user wants other menus, buttons, an end card or an extra screen?** `skills/custom-screens.md`: settings first, then a
+  class in the game's own `src/` that extends the kit's. Never edit `parts/` or `adshell/` for it: the finished game is
+  built with the server's copy, so the change would be lost.
 - **Settings live in the game's `game.json`**, its own numbers under `"game"`.
 - **Never edit anything in `node_modules/`.**
 - **Check with `npm run check -- <game>`** before saying a game is done, not by reading the code, and look at the picture it

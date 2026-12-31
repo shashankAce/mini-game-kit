@@ -19,6 +19,8 @@ import { paintScene } from './scenes.js';
  * All positions are stage coordinates: (0, 0) is the middle of the screen, x goes right, y goes up.
  */
 export class KitGame extends Scene {
+    /** The counters at the top. A game's own: `static Hud = MyCounters` (skills/custom-screens.md). */
+    static Hud = Hud;
     /** Every setting of the game with its default. `"game"` in `game.json` overrides them. @type {Record<string, any>} */
     static settings = {};
     /** Set to true in a game that uses the whole width of a wide screen. */
@@ -70,7 +72,7 @@ export class KitGame extends Scene {
         this.stage = new Node();
         /** Holds effects, in front of the game. */
         this.front = new Node();
-        this.hud = new Hud(this);
+        this.hud = new (/** @type {typeof KitGame} */ (this.constructor).Hud)(this);
         /** The part of the stage that is free on every screen: keep the game inside it. `x` and `y` are its middle. */
         this.area = { x: 0, y: 0, width: 0, height: 0 };
     }
