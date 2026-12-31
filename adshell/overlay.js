@@ -1,4 +1,4 @@
-import { Component, Easing, Input, Node, Tween } from 'mini-game-engine';
+import { Component, Easing, Input, Label, Node, Tween } from 'mini-game-engine';
 import { TutorialHand } from './hand.js';
 import { tag } from './inspect.js';
 import { art, button, image, panelArt, tap, text } from './ui.js';
@@ -31,6 +31,10 @@ export class Overlay extends Component {
             this.hook = text(node, hook, {
                 size: 72, color: theme.hookText, outline: theme.hookOutline, font: theme.font, width: 640, height: 190, weight: 800,
             });
+            // Its size depends on the screen. The engine shares one picture between labels with the same words, also when their
+            // sizes differ, which stretched this text after a retry. A dynamic label has a picture of its own.
+            this.hookLabel = /** @type {Label} */ (this.hook.getComponent(Label));
+            this.hookLabel.dynamic = true;
         }
         if (playable.showsCta && cta.duringPlay) {
             this.cta = button(node, cta.text, 280, 92, theme, () => playable.cta());
@@ -53,6 +57,7 @@ export class Overlay extends Component {
             this.hook.setPosition(columns
                 ? { x: this.hook.width / 2 + 16 - view.width / 2, y: 40 }
                 : { x: 0, y: view.height / 2 - TOP_MARGIN[view.portrait ? 'portrait' : 'landscape'] });
+            this.hookLabel?.markDirty(); // a label does not notice a new size by itself
         }
         if (this.cta) {
             const side = columns ? 1 : config.cta.position === 'bottom-left' ? -1 : config.cta.position === 'bottom-right' ? 1 : 0;
