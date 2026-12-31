@@ -160,6 +160,12 @@ npm run check -- <name>
 It plays the game in a real browser on an upright phone, a sideways phone and a tablet, then makes the files for every
 network. Those files are made on the build server, with the key in the kit's `.env`, so it needs the internet.
 
+**With a free key** the check does not make the files, because a free key builds only a few different games; it says how many
+are left. When the user is happy with the game, tell them how many are left and ask before you run
+`npm run build -- <name>`. It uses one the first time; building the same game again is free, so fix and build it as needed
+(keep its folder name: a new name is a new game). After it, say how many are left. When none are left, making and
+previewing games still works: tell the user how to ask for full access, as the message says.
+
 1. Fix every problem it lists and run it again. Change `game.json` first; change code only if the message names a code file.
 2. **Open `projects/<name>/check/all.png` and look at it.** Is any text cut off or too small? Do the pieces stand out from
    the background? Does it look like the brand? Fix what is wrong and check again.

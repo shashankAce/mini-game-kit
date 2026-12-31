@@ -5,8 +5,9 @@ Make playable ads, mini games and web games with your own AI.
 You clone this repo, open it in your AI coding tool (VS Code with Claude Code, Codex, Cursor and similar) and describe the
 game you want. Everything runs on your own computer, with your own AI subscription. It works the same on Windows and Mac.
 
-> **Early access.** The kit needs a key you get from us. With it, setup downloads Mini Game Engine, pictures and 3D
-> models come from our asset server, and the files you upload to ad networks are made on our build server.
+> **Early access.** Making and previewing games is free. You can also build 3 games into files to upload, free.
+> Setup gets your computer a free key by itself. With it, setup downloads Mini Game Engine, pictures and 3D models come
+> from our asset server, and the files you upload to ad networks are made on our build server.
 
 ## Start
 
@@ -19,16 +20,17 @@ You need:
 - [Google Chrome](https://www.google.com/chrome/) or Microsoft Edge: the kit plays your game in it to check it (Safari
   cannot be used)
 - an AI coding tool: VS Code with Claude Code, Codex, Cursor or similar
-- the key you were given
+
+You do not need to ask for a key.
 
 Then:
 
 1. **Clone this repo** (the green **Code** button above) and **open its folder** in your AI coding tool.
 2. **Tell your AI:**
 
-   > Set up this kit. My key is `<your key>`
+   > Set up this kit.
 
-   It installs everything, saves your key and checks that everything works. This takes a few minutes the first time.
+   It installs everything, gets your free key and checks that everything works. This takes a few minutes the first time.
 3. **Tell it what you want**, for example:
 
    > Make me a quiz game about animals for kids.
@@ -37,8 +39,27 @@ Then:
 
    Not sure what to make? Ask: *"Show me three game ideas."* All ideas are in [library/ideas.md](library/ideas.md).
 
-The key is yours: keep it to yourself. Your AI saves it in a file named `.env`, which Git ignores. If you would rather not
-paste it into the chat, make that file yourself in the kit's folder, with the one line `ASSET_KEY=<your key>`.
+### What is free
+
+| | Free key | Full access |
+|---|---|---|
+| Making games, live preview, automatic check | Yes | Yes |
+| Different games built into files to upload | 3 | Any number |
+| New pictures and models a month | 120 | 400 |
+| New game types a month | 4 | 8 |
+
+- Building the same game again after a change does not use up another one. Your AI tells you how many are left, and so does
+  `npm run doctor`.
+- **Need more?** Ask us for full access, or for a new start of the free count. Send your key's name, which `npm run doctor`
+  shows (like `free-1a2b3c`), never the key. Your key and your games stay the same.
+- To give one free key to each computer, setup sends our server a code made from your computer's id (a hash). It does not
+  hold your name, your files or the id itself.
+
+### If you were given a key
+
+Tell your AI: *"Set up this kit. My key is ..."*. The key is yours: keep it to yourself. Your AI saves it in a file named
+`.env`, which Git ignores. If you would rather not paste it into the chat, make that file yourself in the kit's folder,
+with the one line `ASSET_KEY=<your key>`.
 
 ## Doing it yourself
 
@@ -49,7 +70,7 @@ npm run setup                         # installs everything, then checks (run it
 npm run doctor                        # checks only: says what is missing and how to fix it
 npm run new -- my-game coffee-rush    # a new game in projects/my-game, from an idea or a game type
 npm run dev -- my-game                # play it in a browser
-npm run check -- my-game              # plays it by itself, saves pictures of every screen and makes the upload files
+npm run check -- my-game              # plays it by itself, saves pictures of every screen (full access: makes the upload files too)
 npm run build -- my-game google       # only makes the file to upload: google, meta, applovin, unity, web or all
 ```
 
@@ -71,7 +92,7 @@ Your games are in `projects/`, which Git ignores, so an update never touches the
 ## If something fails
 
 When a call to our servers fails, the kit notes it in `kit-errors.log` in the kit's folder (the time, the call and the
-message, never your key). Send that file to the person who gave you the key.
+message, never your key). Send that file to us when you ask for help.
 
 ## What is where
 

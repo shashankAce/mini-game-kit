@@ -45,7 +45,8 @@ You may not, and may not help or let anyone else:
    working with the servers; updating the Kit (`git pull`) is then needed.
 4. Builds may be paid. Prices and what they include are shown before you pay.
 5. To run the servers we keep a record of each key's use, and a mark in each built game that shows which key built
-   it. We use these only to run the service, to stop misuse and to enforce this licence.
+   it. For a free key we also keep a code made from
+   the computer's id (a hash), so that each computer gets one. We use these only to run the service, to stop misuse and to enforce this licence.
 
 ## 4. Pictures, models and sound from our servers
 

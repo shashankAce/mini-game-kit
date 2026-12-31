@@ -13,10 +13,14 @@ results in terms of their game, not the code.
    After that, run `npm run doctor`. If either reports a problem, fix that first:
    - **Node.js is missing or too old:** the user installs Node.js 22 or newer from https://nodejs.org (offer to help),
      then you run `npm run setup` again.
-   - **No key** (it asks for `ASSET_KEY`): ask the user for the key they were given. Save it as the one line
-     `ASSET_KEY=<their key>` in a file named `.env` in the kit's folder (Git ignores it), then run `npm run setup`
-     again. Never put the key in any other file, a commit or a message.
-   - **The key is switched off or not accepted:** tell the user to ask the person who gave it to them.
+   - **The key:** when the user gives you a key, save it before the setup as the one line `ASSET_KEY=<their key>` in a
+     file named `.env` in the kit's folder (Git ignores it). With no key, setup gets a free one by itself. Never put a
+     key in any other file, a commit or a message.
+   - **With a free key,** tell the user once, after the setup: making and previewing games is free, and 3 different games
+     can be built into files to upload (building the same game again is free). `npm run doctor` and every build say how
+     many are left: tell the user before you build a new game, and again after it.
+   - **No free key, no games left, or the key is not accepted:** tell the user what the message says. Do not try to get
+     another free key.
    - **A server cannot be reached:** tell the user, and try again later; nothing in the kit needs changing. The file
      `kit-errors.log` lists what failed (never the key): the user can send it to the person who gave them the key.
    When it says "Everything is ready", tell the user and ask what game they want (or offer three ideas, below).
